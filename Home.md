@@ -2,23 +2,9 @@
 
 In dit repository zijn de cursushandleiding, de opdrachten en de PowerPoint presentaties opgenomen die bij de module CSC10 (Configurable System On Chip) van de minor Embedded Systems van de Hogeschool Rotterdam gebruikt worden.
 
-**Let op! Deze wiki is nog niet volledig voor studiejaar 2020-2021.**
+**Let op! Deze wiki is nog niet volledig voor studiejaar 2021-2022.**
 
 De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeteringen en suggesties zijn altijd welkom! Maak als je ons feedback wilt geven een [issue](https://bitbucket.org/HR_ELEKTRO/csc10/issues) aan.
-
-## Rooster
-
-Het rooster voor dit vak is iets anders dan in het officiële rooster staat (vraag maar niet waarom). 
-
-**Rooster klas ER7A:**
-
-- Woensdag 9:30 - 12:00 Online in Teams docenten BroJZ en EIJTJ
-- Vrijdag 12:30 - 15:00 Online in Teams docenten BroJZ en EIJTJ
-
-**Rooster klas ER7B:**
-
-- Woensdag 12:30 - 15:00 Online in Teams docenten BroJZ en VersD
-- Vrijdag 9:30 - 12:00 Online in Teams docenten BroJZ en VersD
 
 ## Cursushandleiding
 
@@ -27,22 +13,16 @@ Het rooster voor dit vak is iets anders dan in het officiële rooster staat (vra
 
 ## Presentaties per week
 
-| PowerPoint | Pdf | Opmerkingen en verwijzingen |
-| --- | --- | --- |
-| [Week1.pptx](Presentaties/Presentatie_CSC10_week_1.pptx) | [Week1.pdf](Presentaties/Presentatie_CSC10_week_1.pdf) | |
-| [Week2.pptx](Presentaties/Presentatie_CSC10_week_2.pptx) | [Week2.pdf](Presentaties/Presentatie_CSC10_week_2.pdf) | |
-| [Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC10_week_3.pdf) | |
-| [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) |  |
-| [Week5.pptx](Presentaties/Presentatie_CSC10_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC10_week_5.pdf) |  |
-|                                       |                                     | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
+*... volgt nog ...*
 
 ## Opdrachten
 
 - [Opdrachten Week 1.pdf](Opdrachten/Opdrachten_Week_1.pdf)
 - [Opdrachten Week 2.pdf](Opdrachten/Opdrachten_Week_2.pdf)
-- [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf)
+- Opdrachten Week 3.pdf *... volgt nog ...*
 - [Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)
-- [Eindopdracht_2020.pdf](Opdrachten/Eindopdracht_2020.pdf) met bijbehorende rubric: [Nakijkmodel_2020.pdf](Opdrachten/Nakijkmodel_2020.pdf)
+- Opdrachten Week 5.pdf *... volgt nog ...*
+- [Eindopdracht_2021.pdf](Opdrachten/Eindopdracht_2021.pdf) met bijbehorende rubric: [Nakijkmodel_2021.pdf](Opdrachten/Nakijkmodel_2021.pdf)
 
 ## Benodigde software
 
