@@ -33,7 +33,7 @@ We maken bij CSC10 gebruik van:
 - [Cyclone V device support.](https://fpgasoftware.intel.com/18.1/?edition=lite&platform=windows)
 - [Intel FPGA Academic Program](https://ftp.intel.com/Public/Pub/fpgaup/pub/Intel_Material/18.1/intel_fpga_upds_setup.exe). Dit programma moet in het directory worden geïnstalleerd waar Quartus is geïnstalleerd. Bij het installeren moet bij “Computer Systems” alleen de DE1-SoC aangevinkt worden.
 
-De bovenstaande installatiebestanden kun je vinden in het [CSC10 Team](https://teams.microsoft.com/_#/school/files/Algemeen?threadId=19%3A8273e68ac74e4a519963896e90659c7b%40thread.tacv2&ctx=channel&context=Lesmateriaal&rootfolder=%252Fsites%252FEAS-ELE_CSC10_2020-2021%252FLesmateriaal).
+De bovenstaande installatiebestanden kun je vinden in het [CSC10 Team](https://teams.microsoft.com/_#/school/files/Algemeen?threadId=19%3ACnjTgkhcJmldpkXBR1Ot9AgV-WEY1CoRjoH6SKCfUI41%40thread.tacv2&ctx=channel&context=Lesmateriaal&rootfolder=%252Fsites%252FEAS-ELE_CSC10_2021-2022%252FLesmateriaal).
 
 ## Benodigde hardware
 
