@@ -17,7 +17,8 @@ De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeter
 | --- | --- | --- |
 | [Week1.pptx](Presentaties/Presentatie_CSC10_week_1.pptx) | [Week1.pdf](Presentaties/Presentatie_CSC10_week_1.pdf) | |
 | [Week2.pptx](Presentaties/Presentatie_CSC10_week_2.pptx) | [Week2.pdf](Presentaties/Presentatie_CSC10_week_2.pdf) | |
-|Week3.pptx|Week3.pdf| *... volgt nog ...* |
+|[Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC10_week_3.pdf) 
+| |
 | [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) |  |
 |Week5.pptx|Week5.pdf| *... volgt nog ...* |
 |     |     | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
