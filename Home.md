@@ -26,7 +26,7 @@ De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeter
 
 - [Opdrachten Week 1.pdf](Opdrachten/Opdrachten_Week_1.pdf)
 - [Opdrachten Week 2.pdf](Opdrachten/Opdrachten_Week_2.pdf)
-- Opdrachten Week 3.pdf *... volgt nog ...*
+- [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf)
 - [Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)
 - Opdrachten Week 5.pdf *... volgt nog ...*
 - [Eindopdracht_2021.pdf](Opdrachten/Eindopdracht_2021.pdf) met bijbehorende rubric: [Nakijkmodel_2021.pdf](Opdrachten/Nakijkmodel_2021.pdf)
