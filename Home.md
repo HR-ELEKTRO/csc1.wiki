@@ -28,7 +28,7 @@ De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeter
 - [Opdrachten Week 2.pdf](Opdrachten/Opdrachten_Week_2.pdf)
 - [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf)
 - [Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)
-- [Opdrachten Week 5.pdf](Opdrachten/Opdrachten_Week_5.pdf) Let op! De links die 'afgebroken' zijn werken niet correct in Microsoft Edge (en als je er niet niet nauwkeurig op klikt ook niet in Google Chrome). Als je het document opslaat en opent met een pdf-viewer, dan werkt het wel. Deze fout is gemeld bij Microsoft. Doe even een [like](https://techcommunity.microsoft.com/t5/discussions/edge-pdf-viewer-interprets-links-by-itself-while-ignoring/m-p/3021900) dan wordt er hopelijk snel wat aan gedaan.
+- [Opdrachten Week 5.pdf](Opdrachten/Opdrachten_Week_5.pdf) **Let op!** De links die 'afgebroken' zijn werken wel correct in Firefox maar niet correct in Microsoft Edge (en als je er niet niet nauwkeurig op klikt ook niet in Google Chrome). Als je het document opslaat en opent met een pdf-viewer, dan werkt het wel. Deze fout is gemeld bij Microsoft. Doe even een [like](https://techcommunity.microsoft.com/t5/discussions/edge-pdf-viewer-interprets-links-by-itself-while-ignoring/m-p/3021900) dan wordt er hopelijk snel wat aan gedaan.
 - [Eindopdracht_2021.pdf](Opdrachten/Eindopdracht_2021.pdf) met bijbehorende rubric: [Nakijkmodel_2021.pdf](Opdrachten/Nakijkmodel_2021.pdf)
 
 ## Benodigde software
