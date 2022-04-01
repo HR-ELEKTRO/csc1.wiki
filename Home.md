@@ -11,25 +11,16 @@ De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeter
 - [Cursushandleiding_CSC10.pdf](Cursushandleiding/Cursushandleiding_CSC10.pdf) om dubbelzijdig af te drukken.
 - [Cursushandleiding_CSC10_ebook.pdf](Cursushandleiding/Cursushandleiding_CSC10_ebook.pdf) om online te bekijken.
 
-## Presentaties per week
+## Weekplanning
 
-| PowerPoint | Pdf | Opmerkingen en verwijzingen |
-| --- | --- | --- |
-| [Week1.pptx](Presentaties/Presentatie_CSC10_week_1.pptx) | [Week1.pdf](Presentaties/Presentatie_CSC10_week_1.pdf) | |
-| [Week2.pptx](Presentaties/Presentatie_CSC10_week_2.pptx) | [Week2.pdf](Presentaties/Presentatie_CSC10_week_2.pdf) | |
-|[Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC10_week_3.pdf) | |
-| [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) |  |
-| [Week5.pptx](Presentaties/Presentatie_CSC10_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC10_week_5.pdf) |  |
-|     |     | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
-
-## Opdrachten
-
-- [Opdrachten Week 1.pdf](Opdrachten/Opdrachten_Week_1.pdf)
-- [Opdrachten Week 2.pdf](Opdrachten/Opdrachten_Week_2.pdf)
-- [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf)
-- [Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)
-- [Opdrachten Week 5.pdf](Opdrachten/Opdrachten_Week_5.pdf) **Let op!** De links die 'afgebroken' zijn werken wel correct in Firefox maar niet correct in Microsoft Edge (en als je er niet niet nauwkeurig op klikt ook niet in Google Chrome). Als je het document opslaat en opent met een pdf-viewer, dan werkt het wel. Deze fout is gemeld bij Microsoft. Doe even een [like](https://techcommunity.microsoft.com/t5/discussions/edge-pdf-viewer-interprets-links-by-itself-while-ignoring/m-p/3021900) dan wordt er hopelijk snel wat aan gedaan.
-- [Eindopdracht_2021.pdf](Opdrachten/Eindopdracht_2021.pdf) met bijbehorende rubric: [Nakijkmodel_2021.pdf](Opdrachten/Nakijkmodel_2021.pdf)
+| Week    | PowerPoint                                               | Pdf                                                    | Opdrachten                                                                                                                                | Opmerkingen en verwijzingen                               |
+| ------- | -------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| 1       | [Week1.pptx](Presentaties/Presentatie_CSC10_week_1.pptx) | [Week1.pdf](Presentaties/Presentatie_CSC10_week_1.pdf) | [Opdrachten Week 1.pdf](Opdrachten/Opdrachten_Week_1.pdf)                                                                                 |                                                           |
+| 2       | [Week2.pptx](Presentaties/Presentatie_CSC10_week_2.pptx) | [Week2.pdf](Presentaties/Presentatie_CSC10_week_2.pdf) | [Opdrachten Week 2.pdf](Opdrachten/Opdrachten_Week_2.pdf)                                                                                 |                                                           |
+| 3       | [Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC10_week_3.pdf) | [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf)                                                                                 |                                                           |
+| 4       | [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) | [Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)                                                                                 |                                                           |
+| 5       | [Week5.pptx](Presentaties/Presentatie_CSC10_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC10_week_5.pdf) | [Opdrachten Week 5.pdf](Opdrachten/Opdrachten_Week_5.pdf)                                                                                 |                                                           |
+| 6 t/m 8 |                                                          |                                                        | [Eindopdracht_2021.pdf](Opdrachten/Eindopdracht_2021.pdf)met bijbehorende rubric: [Nakijkmodel_2021.pdf](Opdrachten/Nakijkmodel_2021.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
 
 ## Benodigde software
 
