@@ -1,6 +1,6 @@
 # Configurable System On Chip
 
-In dit repository zijn de cursushandleiding, de opdrachten en de PowerPoint presentaties opgenomen die bij de module CSC10 (Configurable System On Chip) van de minor Embedded Systems van de Hogeschool Rotterdam gebruikt worden.
+In dit repository zijn de cursushandleiding, de opdrachten en de PowerPoint presentaties opgenomen die bij de cursus CSC10 (Configurable System On Chip) van de minor Embedded Systems van de Hogeschool Rotterdam gebruikt worden.
 
 **Let op! Deze wiki is nog niet volledig voor studiejaar 2021-2022.**
 
