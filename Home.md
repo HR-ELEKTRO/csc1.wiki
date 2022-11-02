@@ -6,7 +6,7 @@ De lessen van deze cursus worden online gegeven in [MS Teams](https://teams.micr
 
 Je voortgang wordt bijgehouden in [BrightSpace](https://brightspace.hr.nl/d2l/home/7517). Daar vind je ook de eindopdracht en het bijbehorende beoordelingsmodel.
 
-**Let op! Deze wiki is nog niet volledig voor studiejaar 2021-2022.**
+**Let op! Deze wiki is nog niet volledig voor studiejaar 2022-2023.**
 
 De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeteringen en suggesties zijn altijd welkom! Maak als je ons feedback wilt geven een [issue](https://bitbucket.org/HR_ELEKTRO/csc10/issues) aan.
 
@@ -54,10 +54,9 @@ We maken bij CSC10 gebruik van de [DE1-SoC van Terasic](https://www.terasic.com.
 
 ## Literatuur
 
-- Aanbevolen wordt (zoals bij [HWP01](https://bitbucket.org/HR_ELEKTRO/hwp01/wiki/Home)): Volnei A. Pedroni. *[Circuit Design and Simulation with VHDL](https://mitpress.mit.edu/books/circuit-design-and-simulation-vhdl-second-edition)*. 3de ed. The MIT Pres, 2020. ISBN: 978-0-262-04264-2. (Tweede editie is ook bruikbaar.)
-- Bryan Mealy en Fabrizio Tappero. [*Free Range VHDL*](http://freerangefactory.org/pdf/df344hdh4h8kjfh3500ft2/free_range_vhdl.pdf). Release 1.21. freerangefactory.org, 2018. Een **gratis** beschikbaar boek over VHDL.
-- Jean J. Labrosse. *[MicroC/OS II The Real-Time Kernel](https://www.micrium.com/download/%C2%B5cos-ii-the-real-time-kernel-2nd-edition/)*. 2de ed. CMP Books, 2002.
-  ISBN: 978-1-57820-103-7. Een gratis beschikbaar boek over het RTOS MicroC/OS-II.
+- Aanbevolen wordt (zoals bij [HWP01](https://bitbucket.org/HR_ELEKTRO/hwp01/wiki/Home)): Volnei A. Pedroni. *[Circuit Design and Simulation with VHDL](https://mitpress.mit.edu/9780262042642/circuit-design-with-vhdl/)*. 3de ed. The MIT Pres, 2020. ISBN: 978-0-262-04264-2. (Tweede editie is ook bruikbaar.)
+- Bryan Mealy en Fabrizio Tappero. [*Free Range VHDL*](Boeken/free_range_vhdl.pdf). Release 1.21. freerangefactory.org, 2018. Een **gratis** beschikbaar boek over VHDL.
+- Jean J. Labrosse. *[μC/OS II The Real-Time Kernel - User's Manual](Boeken/100-uC-OS-II-003.pdf)*. Micriμm Press, 2015. Een gratis beschikbaar boek over het RTOS μC/OS-II.
 
 ## Extra informatie
 
