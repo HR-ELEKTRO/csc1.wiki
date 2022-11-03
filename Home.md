@@ -1,3 +1,5 @@
+<!-- LTeX: language=nl -->
+
 # Configurable System On Chip
 
 In dit repository zijn de cursushandleiding, de opdrachten en de PowerPoint presentaties opgenomen die bij de cursus CSC10 (Configurable System On Chip) van de minor Embedded Systems van de Hogeschool Rotterdam gebruikt worden.
@@ -15,6 +17,16 @@ De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeter
 - [Cursushandleiding_CSC10.pdf](Cursushandleiding/Cursushandleiding_CSC10.pdf) om dubbelzijdig af te drukken.
 - [Cursushandleiding_CSC10_ebook.pdf](Cursushandleiding/Cursushandleiding_CSC10_ebook.pdf) om online te bekijken.
 
+## Voor je begint: pas je browserinstellingen aan!
+
+In de pdf-bestanden die je op deze wiki vindt, wordt veel gebruik gemaakt van links naar specifieke locaties in andere pdf-bestanden. Om dit te laten werken is het nodig om je browserinstellingen aan te passen.
+
+- Microsoft Edge: Installeer deze extensie: [https://microsoftedge.microsoft.com/addons/detail/pdf-reader/nhppiemcomgngbgdeffdgkhnkjlgpcdi](https://microsoftedge.microsoft.com/addons/detail/pdf-reader/nhppiemcomgngbgdeffdgkhnkjlgpcdi).
+
+- Google Chrome: Installeer deze extensie: [https://chrome.google.com/webstore/detail/pdf-reader/ieepebpjnkhaiioojkepfniodjmjjihl](https://chrome.google.com/webstore/detail/pdf-reader/ieepebpjnkhaiioojkepfniodjmjjihl).
+
+- Firefox: Type `about:config` in de adresbalk, zoek naar `browser.download.open_pdf_attachments_inline` en  zet deze optie op `true`.
+
 ## Weekplanning
 
 | Week    | PowerPoint                                               | Pdf                                                    | Opdrachten                                                                                                                                | Opmerkingen en verwijzingen                               |
@@ -22,8 +34,8 @@ De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeter
 | 1       | [Week1.pptx](Presentaties/Presentatie_CSC10_week_1.pptx) | [Week1.pdf](Presentaties/Presentatie_CSC10_week_1.pdf) | [Opdrachten Week 1.pdf](Opdrachten/Opdrachten_Week_1.pdf)                                                                                 |                                                           |
 | 2       | [Week2.pptx](Presentaties/Presentatie_CSC10_week_2.pptx) | [Week2.pdf](Presentaties/Presentatie_CSC10_week_2.pdf) | [Opdrachten Week 2.pdf](Opdrachten/Opdrachten_Week_2.pdf)                                                                                 |                                                           |
 | 3       | [Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC10_week_3.pdf) | [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf)                                                                                 |                                                           |
-| 4       | [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) | [Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)                                                                                 |                                                           |
-| 5       | [Week5.pptx](Presentaties/Presentatie_CSC10_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC10_week_5.pdf) | [Opdrachten Week 5.pdf](Opdrachten/Opdrachten_Week_5.pdf)                                                                                 |                                                           |
+| 4       |  |                                                                                  |                                                           | *Volgt nog...*
+| 5       |  |                                                                                  |                                                           | *Volgt nog...*
 | 6 t/m 8 |                                                          |                                                        | Eindopdracht (te vinden in [BrightSpace](https://brightspace.hr.nl/d2l/home/7517)) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
 
 ## Benodigde software
@@ -35,7 +47,8 @@ We maken bij CSC10 gebruik van verschillende softwaretools. Je hebt twee mogelij
 ### Virtuele machine
 
 - Installeer de [VMware Workstation Player](https://www.vmware.com/nl/products/workstation-player/workstation-player-evaluation.html).
-- Gebruik de virtuele machine: [CSC10_vmware_VM.7z](https://hrnl.sharepoint.com/:u:/r/sites/EAS-ELE_CSC10_2022-2023/Lesmateriaal/CSC10_vmware_VM.7z?csf=1&web=1&e=JksmG5)
+- Gebruik de virtuele machine: [CSC10_vmware_VM.7z](https://hrnl.sharepoint.com/:u:/r/sites/EAS-ELE_CSC10_2022-2023/Lesmateriaal/CSC10_vmware_VM.7z?csf=1&web=1&e=JksmG5) In deze image is alle benodigde software al geïnstalleerd. Er is een account `student` met het wachtwoord `temppwd` en een account `root` met als password `rootstudent`.
+Ingepakt is het 10.6 GB, uitgepakt ongeveer 26 GB (met dank aan Quartus e.d.). Als je de image opent zul je wel eerst je eigen instellingen moeten maken (meer/minder ram, meer/minder CPUs enzovoorts). Mocht je Windows Subsystem voor Linux aan hebben staan, dan zul je WSL2 tijdelijk uit moeten schakelen als je een ander virtualisatie platform wilt gebruiken (zoals VMWare, Virtualbox etc.). De partitie en bestandssysteem zijn geminimaliseerd. Als je meer dan 300 MB ruimte wilt hebben kun je de stappen uit opdr 3.10 uitvoeren, maar dan voor `/dev/sda` in plaats van `/dev/mmcblck0`.
 
 
 ### Zelf installeren
