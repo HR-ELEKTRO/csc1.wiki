@@ -36,7 +36,7 @@ In de pdf-bestanden die je op deze wiki vindt, wordt veel gebruik gemaakt van li
 | 3       | [Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC10_week_3.pdf) | [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf)                                                                                 |                                                           |
 | 4       | [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) | [Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)                                                                                 |                                                           |
 | 5       |  |                                                                                  |                                                           | *Volgt nog...*
-| 6 t/m 8 |                                                          |                                                        | Eindopdracht (te vinden in [BrightSpace](https://brightspace.hr.nl/d2l/home/7517)) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
+| 6 t/m 8 |                                                          |                                                        | Eindopdracht (ook te vinden in [BrightSpace](https://brightspace.hr.nl/d2l/home/7517)): [Eindopdracht 2022.pdf](Opdrachten/Eindopdracht_2022.pdf) met [Nakijkmodel 2022.pdf](Opdrachten/Nakijkmodel_2022.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
 
 ## Benodigde software
 
