@@ -69,7 +69,11 @@ De onderstaande installatiebestanden kun je vinden in het CSC10 Team in het mapj
 
 ## Benodigde hardware
 
-We maken bij CSC10 gebruik van de [DE1-SoC van Terasic](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836). 
+We maken bij CSC10 gebruik van de [DE1-SoC van Terasic](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836). Deze krijg je te leen gedurende de hele minor.
+
+[DE1-SoC Board resources](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=836&PartNo=4)
+- [DE1-SoC User Manual revisie C](Docs/DE1-SoC_User_manual_revd.pdf) borden 1 t/m 15.
+- [DE1-SoC User Manual revisie G](Docs/DE1-SoC_User_manual_revf.pdf) borden 16 t/m 50.
 
 ## Literatuur
 
@@ -80,7 +84,4 @@ We maken bij CSC10 gebruik van de [DE1-SoC van Terasic](https://www.terasic.com.
 ## Extra informatie
 
 - [Intel® FPGA technology tutorials](https://software.intel.com/content/www/us/en/develop/topics/fpga-academic/learn/tutorials.html).
-- [DE1-SoC Board resources](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=836&PartNo=4)
-    - [DE1-SoC User Manual revisie C](Docs/DE1-SoC_User_manual_revd.pdf) borden 1 t/m 15.
-    - [DE1-SoC User Manual revisie G](Docs/DE1-SoC_User_manual_revf.pdf) borden 16 t/m 50.
 - ...
