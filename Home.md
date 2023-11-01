@@ -44,8 +44,8 @@ In de pdf-bestanden die je op deze wiki vindt, wordt veel gebruik gemaakt van li
 ## Benodigde software
 
 We maken bij CSC10 gebruik van verschillende softwaretools. Je hebt twee mogelijkheden:
-- Je installeert de software op je eigen computer. Dit is de meest flexibele optie, maar vergt wel wat meer werk.
-- Je maakt gebruik van een WSL (Windows Subsystem for Linux). Dit is de makkelijkste optie.
+- Je installeert de software op je eigen computer. Dit is de meest flexibele optie, maar vergt wel wat meer werk. Als het klopt heb je Quartus en Modelsim 18.1 al geinstalleerd voor HWP01. 
+- Je maakt gebruik van een WSL (Windows Subsystem for Linux). Dit bevat Quartus, Modelsim en alle overige applicaties benodigd voor CSC10. Het gebruiken van USB-apparaten vergt een extra stapje om deze door te koppelen aan WSL.
 
 ### WSL
 
@@ -59,7 +59,7 @@ Ingepakt is het 10.6 GB, uitgepakt ongeveer 26 GB (met dank aan Quartus e.d.). A
 > bcdedit /set hyperviserlaunchtype off
 ```
 -->
-Wordt nog aan gewerkt.
+Zie de [installatiehandleiding voor WSL](WSL.md).
 
 ### Zelf installeren
 
