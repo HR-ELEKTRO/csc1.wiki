@@ -5,7 +5,7 @@
 In dit repository zijn de cursushandleiding, de opdrachten en de PowerPoint presentaties opgenomen die bij de cursus CSC10 (Configurable System On Chip) van de minor Embedded Systems van de Hogeschool Rotterdam gebruikt worden.
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-De lessen van deze cursus worden online gegeven in [MS Teams](https://teams.microsoft.com/l/team/19%3a10bRJrP4lwKfrXil2MYPO74FDQUfNDgNksHtmutID581%40thread.tacv2/conversations?groupId=39e58b7d-8b17-449c-a635-fdf04d964c06&tenantId=ca6fbace-7cba-4d53-8681-a06284f7ff46).
+De lessen van deze cursus worden online gegeven in [MS Teams](https://teams.microsoft.com/l/team/19%3a5kZEzw8y6Pt-Oxy7zjowpHcyhwgEqXiEOVmZd0AL5m41%40thread.tacv2/conversations?groupId=7644acf0-907d-4b1a-8809-de9c1fad84e7&tenantId=ca6fbace-7cba-4d53-8681-a06284f7ff46).
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
 Je voortgang wordt bijgehouden in [BrightSpace](https://brightspace.hr.nl/d2l/home/7517). Daar vind je ook de eindopdracht en het bijbehorende beoordelingsmodel.
@@ -64,12 +64,12 @@ Wordt nog aan gewerkt.
 ### Zelf installeren
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-De onderstaande installatiebestanden kun je vinden in het CSC10 Team in het mapje "Lesmateriaal", ook bereikbaar via [Sharepoint](https://hrnl.sharepoint.com/sites/EAS-ELE_CSC10_2022-2023/Lesmateriaal/Forms/AllItems.aspx).
+De onderstaande installatiebestanden kun je vinden in het CSC10 Team in het mapje "Lesmateriaal", ook bereikbaar via [Sharepoint](https://hrnl.sharepoint.com/sites/EAS-ELE_CSC10_2023-2024/Lesmateriaal/Forms/AllItems.aspx).
 
 - [Quartus Prime Lite Edition versie 18.1](https://fpgasoftware.intel.com/18.1/?edition=lite&platform=windows). Let op! Dit is niet de laatste versie, maar we gebruiken deze versie omdat deze versie Nios II EDS ondersteund zonder dat Windows Subsystem for Linux nodig is en zonder dat Eclipse handmatig apart geïnstalleerd moet worden.
 - ModelSim-Intel FPGA Edition, wordt automatisch geïnstalleerd als je Quartus Prime Lite Edition installeert.
 - [Cyclone V device support.](https://fpgasoftware.intel.com/18.1/?edition=lite&platform=windows)
-- [Intel FPGA Academic Program](https://ftp.intel.com/Public/Pub/fpgaup/pub/Intel_Material/18.1/intel_fpga_upds_setup.exe). Dit programma moet in het directory worden geïnstalleerd waar Quartus is geïnstalleerd. Bij het installeren moet bij “Computer Systems” alleen de DE1-SoC aangevinkt worden.
+- [Intel FPGA Academic Program](https://bitbucket.org/HR_ELEKTRO/csc10/downloads/intel_fpga_upds_setup.exe). Dit programma moet in het directory worden geïnstalleerd waar Quartus is geïnstalleerd. Bij het installeren moet bij “Computer Systems” alleen de DE1-SoC aangevinkt worden.
 
 
 ## Benodigde hardware
