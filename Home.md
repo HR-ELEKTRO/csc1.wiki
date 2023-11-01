@@ -8,7 +8,7 @@ In dit repository zijn de cursushandleiding, de opdrachten en de PowerPoint pres
 De lessen van deze cursus worden online gegeven in [MS Teams](https://teams.microsoft.com/l/team/19%3a5kZEzw8y6Pt-Oxy7zjowpHcyhwgEqXiEOVmZd0AL5m41%40thread.tacv2/conversations?groupId=7644acf0-907d-4b1a-8809-de9c1fad84e7&tenantId=ca6fbace-7cba-4d53-8681-a06284f7ff46).
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-Je voortgang wordt bijgehouden in [BrightSpace](https://brightspace.hr.nl/d2l/home/7517). Daar vind je ook de eindopdracht en het bijbehorende beoordelingsmodel.
+Je voortgang wordt bijgehouden in [BrightSpace](https://brightspace.hr.nl/d2l/home). Daar vind je ook de eindopdracht en het bijbehorende beoordelingsmodel.
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
 **Let op! Deze wiki is nog niet volledig voor studiejaar 2023-2024.**
