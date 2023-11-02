@@ -8,7 +8,7 @@ In dit repository zijn de cursushandleiding, de opdrachten en de PowerPoint pres
 De lessen van deze cursus worden online gegeven in [MS Teams](https://teams.microsoft.com/l/team/19%3a5kZEzw8y6Pt-Oxy7zjowpHcyhwgEqXiEOVmZd0AL5m41%40thread.tacv2/conversations?groupId=7644acf0-907d-4b1a-8809-de9c1fad84e7&tenantId=ca6fbace-7cba-4d53-8681-a06284f7ff46).
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-Je voortgang wordt bijgehouden in [BrightSpace](https://brightspace.hr.nl/d2l/home). Daar vind je ook de eindopdracht en het bijbehorende beoordelingsmodel.
+Je voortgang wordt bijgehouden in [BrightSpace](https://brightspace.hr.nl/d2l/home/69221). Daar vind je ook de eindopdracht en het bijbehorende beoordelingsmodel.
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
 **Let op! Deze wiki is nog niet volledig voor studiejaar 2023-2024.**
@@ -39,7 +39,7 @@ In de pdf-bestanden die je op deze wiki vindt, wordt veel gebruik gemaakt van li
 | 3 | [Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC10_week_3.pdf) | [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf) | |
 | 4 | [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) | <!--[Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)--> Wordt nog aan gewerkt. | |
 | 5 | [Week5.pptx](Presentaties/Presentatie_CSC10_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC10_week_5.pdf) | <!--[Opdrachten Week 5 in Brightspace](https://brightspace.hr.nl/d2l/le/lessons/7517/units/19789)--> Wordt nog aan gewerkt. | |
- 6 t/m 8 | | | Eindopdracht (ook te vinden in [BrightSpace](https://brightspace.hr.nl/d2l/home/7517)): [Eindopdracht 2022.pdf](Opdrachten/Eindopdracht_2022.pdf) met [Nakijkmodel 2022.pdf](Opdrachten/Nakijkmodel_2022.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
+ 6 t/m 8 | | | Eindopdracht (ook te vinden in [BrightSpace](https://brightspace.hr.nl/d2l/home/69221)): [Eindopdracht 2023.pdf](Opdrachten/Eindopdracht_2023.pdf) met [Nakijkmodel 2023.pdf](Opdrachten/Nakijkmodel_2023.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
 
 ## Benodigde software
 
