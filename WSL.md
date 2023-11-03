@@ -38,28 +38,22 @@ Mocht je de DE1-SoC nog niet gebruikt hebben op de betreffende PC, dan zul je ev
 
 ![](figs/install_driver.png)
 
-## USB koppling met WSL
+## USB koppeling met WSL
 
-Aangezien WSL2 eigenlijk een virtuele machine is, moeten USB apparaten expliciet gekoppeld worden. Installeer eerst usbipd-win via de windows cmdline:
+Download en installeer de laatste versie van [WSL USB GUI](https://gitlab.com/alelec/wsl-usb-gui/-/releases) (.msi bestand).
 
-``` winget install usbipd ```
+Aangezien WSL2 eigenlijk een virtuele machine is, moeten USB apparaten expliciet gekoppeld worden. 
+De Altera USB Blaster 2 heeft twee identifiers. In eerste instantie 09fb:6810 en na software-configuratie 09fb:6010. 
 
-of als dat niet lukt download en installeer usbipd-win_*.msi vanuit [deze link](https://github.com/dorssel/usbipd-win)
+1. Zet de DE1-SoC aan om het device te kunnen zien in de GUI. 
+2. Selecter het Altera blaster (unconfigured) device en druk op auto-attach. Dit zorgt ervoor dat zolang de GUI draait, het usb apparaat altijd wordt doorgekoppeld aan de default WSL-distributie.
+3. Voer onder linux het volgende commando uit (zonder de $):
 
-In Windows cmd of powershell kun je met 
-
-``` usbipd wsl list ```
-
-de aangesloten usb apparaten zien. De USB blaster heeft twee USB id's. In eerste instantie 6810, en na softwarmatige configuratie wordt het 6010. Dit maakt doorverbinden vervelend dus is er een kleine scriptje meegegeven "connect_de1.bat". Dit script zul je de eerste keer met admin rechten moeten uitvoeren. De inhoud van het script is:
-
-```powershell
-usbipd wsl attach -i 09fb:6810
-timeout /t 5
-usbipd wsl attach -a -i 09fb:6010
 ```
-Gewenst is om het usb-device met identifier 09fb:6010 ook in linux te krijgen. 
-Voer het script uit en test of je de Altera USB devices onder WSL ziet met het commando
+$ quartus_pgm -l
+```
 
-``` lsusb ```
+4. De USB Blaster zou nu geconfigureerd moeten worden. Selecteer nu de nieuwe Blaster in de WSL USB GUI en voeg ook deze toe met auto-attach.
+5. Je kunt nu aan de slag. Nu beide apparaten in de "Auto Attach Profiles" staan hoef je voortaan alleen de WSL USB GUI te starten en de rest gebeurd automatisch.
 
 Mocht je Altera met ID 6010 niet tegenkomen onder linux dan kun je het beste even VersD taggen om te kijken wat er mis gaat.
