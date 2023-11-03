@@ -48,6 +48,18 @@ We maken bij CSC10 gebruik van verschillende softwaretools. Je hebt twee mogelij
 - Je installeert de software op je eigen computer. Dit is de meest flexibele optie, maar vergt wel wat meer werk. Als het klopt heb je Quartus en Modelsim 18.1 al geinstalleerd voor HWP01. 
 - Je maakt gebruik van een WSL (Windows Subsystem for Linux). Dit bevat Quartus, Modelsim en alle overige applicaties benodigd voor CSC10. Het gebruiken van USB-apparaten vergt een extra stapje om deze door te koppelen aan WSL.
 
+
+### Zelf installeren
+
+<!-- TODO aanpassen voor nieuw cursusjaar-->
+De onderstaande installatiebestanden kun je vinden in het CSC10 Team in het mapje "Lesmateriaal", ook bereikbaar via [Sharepoint](https://hrnl.sharepoint.com/sites/EAS-ELE_CSC10_2023-2024/Lesmateriaal/Forms/AllItems.aspx).
+
+- [Quartus Prime Lite Edition versie 18.1](https://fpgasoftware.intel.com/18.1/?edition=lite&platform=windows). Let op! Dit is niet de laatste versie, maar we gebruiken deze versie omdat deze versie Nios II EDS ondersteund zonder dat Windows Subsystem for Linux nodig is en zonder dat Eclipse handmatig apart geïnstalleerd moet worden.
+- ModelSim-Intel FPGA Edition, wordt automatisch geïnstalleerd als je Quartus Prime Lite Edition installeert.
+- [Cyclone V device support.](https://fpgasoftware.intel.com/18.1/?edition=lite&platform=windows)
+- [Intel FPGA Academic Program](https://bitbucket.org/HR_ELEKTRO/csc10/downloads/intel_fpga_upds_setup.exe). Dit programma moet in het directory worden geïnstalleerd waar Quartus is geïnstalleerd. Bij het installeren moet bij “Computer Systems” alleen de DE1-SoC aangevinkt worden.
+
+
 ### WSL
 
 <!-- TODO Wordt aangepast door Daniël>
@@ -61,17 +73,6 @@ Ingepakt is het 10.6 GB, uitgepakt ongeveer 26 GB (met dank aan Quartus e.d.). A
 ```
 -->
 Zie de [installatiehandleiding voor WSL](WSL.md).
-
-### Zelf installeren
-
-<!-- TODO aanpassen voor nieuw cursusjaar-->
-De onderstaande installatiebestanden kun je vinden in het CSC10 Team in het mapje "Lesmateriaal", ook bereikbaar via [Sharepoint](https://hrnl.sharepoint.com/sites/EAS-ELE_CSC10_2023-2024/Lesmateriaal/Forms/AllItems.aspx).
-
-- [Quartus Prime Lite Edition versie 18.1](https://fpgasoftware.intel.com/18.1/?edition=lite&platform=windows). Let op! Dit is niet de laatste versie, maar we gebruiken deze versie omdat deze versie Nios II EDS ondersteund zonder dat Windows Subsystem for Linux nodig is en zonder dat Eclipse handmatig apart geïnstalleerd moet worden.
-- ModelSim-Intel FPGA Edition, wordt automatisch geïnstalleerd als je Quartus Prime Lite Edition installeert.
-- [Cyclone V device support.](https://fpgasoftware.intel.com/18.1/?edition=lite&platform=windows)
-- [Intel FPGA Academic Program](https://bitbucket.org/HR_ELEKTRO/csc10/downloads/intel_fpga_upds_setup.exe). Dit programma moet in het directory worden geïnstalleerd waar Quartus is geïnstalleerd. Bij het installeren moet bij “Computer Systems” alleen de DE1-SoC aangevinkt worden.
-
 
 ## Benodigde hardware
 
