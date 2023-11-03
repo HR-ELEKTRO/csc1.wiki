@@ -46,8 +46,19 @@ Aangezien WSL2 eigenlijk een virtuele machine is, moeten USB apparaten expliciet
 
 of als dat niet lukt download en installeer usbipd-win_*.msi vanuit [deze link](https://github.com/dorssel/usbipd-win)
 
-Na de installatie, met DE1-SoC aangesloten op de computer, zou je met het (eerder gedownloade) scriptje "connect_de1.bat" de usb devices zichtbaar kunnen krijgen in WSL. Voer het script uit en test of je de Altera USB devices onder WSL ziet met het commando
+In Windows cmd of powershell kun je met 
+
+``` usbipd wsl list ```
+
+de aangesloten usb apparaten zien. De USB blaster heeft twee USB id's. In eerste instantie 6810, en na softwarmatige configuratie krijg het 6010. Dit maakt doorverbinden irritant dus is er een kleine scriptje meegegeven "connect_de1.bat". Dit script zul je de eerste keer met admin rechten moeten uitvoeren.
+
+``` usbipd wsl attach -i 09fb:6810
+timeout /t 5
+usbipd wsl attach -a -i 09fb:6010 ```
+
+Gewenst is om 09fb:610 ook in linux te krijgen. 
+Voer het script uit en test of je de Altera USB devices onder WSL ziet met het commando
 
 ``` lsusb ```
 
-Het kan zijn dat je het connect_de1.bat scriptje opnieuw moet uitvoeren als de USB verbinding wordt verbroken. Test bij usb-problemen altijd even of linux de devices nog ziet, met lsusb.
+Mocht je Alter met ID 6010 niet tegenkomen onder linux dan kun je het beste even VersD taggen.
