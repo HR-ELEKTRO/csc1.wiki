@@ -50,15 +50,16 @@ In Windows cmd of powershell kun je met
 
 ``` usbipd wsl list ```
 
-de aangesloten usb apparaten zien. De USB blaster heeft twee USB id's. In eerste instantie 6810, en na softwarmatige configuratie krijg het 6010. Dit maakt doorverbinden irritant dus is er een kleine scriptje meegegeven "connect_de1.bat". Dit script zul je de eerste keer met admin rechten moeten uitvoeren.
+de aangesloten usb apparaten zien. De USB blaster heeft twee USB id's. In eerste instantie 6810, en na softwarmatige configuratie wordt het 6010. Dit maakt doorverbinden vervelend dus is er een kleine scriptje meegegeven "connect_de1.bat". Dit script zul je de eerste keer met admin rechten moeten uitvoeren. De inhoud van het script is:
 
-``` usbipd wsl attach -i 09fb:6810
+```powershell
+usbipd wsl attach -i 09fb:6810
 timeout /t 5
-usbipd wsl attach -a -i 09fb:6010 ```
-
-Gewenst is om 09fb:610 ook in linux te krijgen. 
+usbipd wsl attach -a -i 09fb:6010
+```
+Gewenst is om het usb-device met identifier 09fb:6010 ook in linux te krijgen. 
 Voer het script uit en test of je de Altera USB devices onder WSL ziet met het commando
 
 ``` lsusb ```
 
-Mocht je Alter met ID 6010 niet tegenkomen onder linux dan kun je het beste even VersD taggen.
+Mocht je Altera met ID 6010 niet tegenkomen onder linux dan kun je het beste even VersD taggen om te kijken wat er mis gaat.
