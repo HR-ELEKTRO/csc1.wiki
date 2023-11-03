@@ -46,14 +46,19 @@ Aangezien WSL2 eigenlijk een virtuele machine is, moeten USB apparaten expliciet
 De Altera USB Blaster 2 heeft twee identifiers. In eerste instantie 09fb:6810 en na software-configuratie 09fb:6010. 
 
 1. Zet de DE1-SoC aan om het device te kunnen zien in de GUI. 
-2. Selecter het Altera blaster (unconfigured) device en druk op auto-attach. Dit zorgt ervoor dat zolang de GUI draait, het usb apparaat altijd wordt doorgekoppeld aan de default WSL-distributie.
+2. Selecter het Altera USB-Blaster II (unconfigured) device en druk op auto-attach. Kies voor "Device". Dit zorgt ervoor dat zolang de GUI draait, het usb apparaat altijd wordt doorgekoppeld aan de default WSL-distributie.
 3. Voer onder linux het volgende commando uit (zonder de $):
 
 ```
 $ quartus_pgm -l
 ```
 
-4. De USB Blaster zou nu geconfigureerd moeten worden. Selecteer nu de nieuwe Blaster in de WSL USB GUI en voeg ook deze toe met auto-attach.
-5. Je kunt nu aan de slag. Nu beide apparaten in de "Auto Attach Profiles" staan hoef je voortaan alleen de WSL USB GUI te starten en de rest gebeurd automatisch.
+4. De USB identifier zal nu veranderen. Selecteer nu de nieuwe Blaster in de WSL USB GUI en voeg ook deze toe met auto-attach. Zie onderstaand figuur.
+
+![](figs/wsl_usb.png)
+
+5. Voer nogmaals het commando van stap 3 uit. Je zou onderstaand resultaat moeten zien. Nu beide apparaten in de "Auto Attach Profiles" staan hoef je voortaan alleen de WSL USB GUI te starten en de rest gebeurd automatisch.
+
+![](figs/wsl_usb_quartus.png)
 
 Mocht je Altera met ID 6010 niet tegenkomen onder linux dan kun je het beste even VersD taggen om te kijken wat er mis gaat.
