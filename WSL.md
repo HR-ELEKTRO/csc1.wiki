@@ -57,7 +57,7 @@ $ quartus_pgm -l
 
 ![](figs/wsl_usb.png)
 
-5. Voer nogmaals het commando van stap 3 uit. Je zou onderstaand resultaat moeten zien. Nu beide apparaten in de "Auto Attach Profiles" staan hoef je voortaan alleen de WSL USB GUI te starten en de rest gebeurd automatisch.
+5. Voer nogmaals het commando van stap 3 uit. Je zou onderstaand resultaat moeten zien. Nu beide apparaten in de "Auto Attach Profiles" staan hoef je voortaan alleen de WSL USB GUI te starten en de rest gebeurt automatisch.
 
 ![](figs/wsl_usb_quartus.png)
 
