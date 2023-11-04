@@ -26,11 +26,13 @@ De docent heeft een image gemaakt op basis van Arch Linux waar de benodigde soft
 
 Je kunt controleren of het is gelukt door via het start menu "WSL" uit te voeren. Het wachtwoord van de gebruiker is "csc". 
 
-![](figs/wsl_uitvoeren.png)
+![](figs/wsl_csc.png)
 
-Je kunt het backup.ext4.vhdx.gz bestand verwijderen om meteen wat schijfruimte vrij te geven.
+In de gebruikersmap staat een bestandje LEESMIJ met de commando's die je nodig hebt voor CSC10. Dit kun je openen met
 
-In de gebruikersmap staat een bestandje LEESMIJ met de commando's die je nodig hebt voor CSC10.
+```$ less LEESMIJ```
+
+In de Windows CSC map kun je het backup.ext4.vhdx.gz bestand verwijderen om meteen wat schijfruimte vrij te geven.
 
 # USB
 ## USB drivers
@@ -57,7 +59,7 @@ $ quartus_pgm -l
 
 ![](figs/wsl_usb.png)
 
-5. Voer nogmaals het commando van stap 3 uit. Je zou onderstaand resultaat moeten zien. Nu beide apparaten in de "Auto Attach Profiles" staan hoef je voortaan alleen de WSL USB GUI te starten en de rest gebeurt automatisch.
+5. Voer nogmaals het commando van stap 3 uit. Je zou onderstaand resultaat moeten zien. Nu beide apparaten in de "Auto Attach Profiles" staan hoef je voortaan alleen de WSL USB GUI te starten en de rest gebeurd automatisch.
 
 ![](figs/wsl_usb_quartus.png)
 
