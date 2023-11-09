@@ -39,28 +39,14 @@ In de pdf-bestanden die je op deze wiki vindt, wordt veel gebruik gemaakt van li
 | 3 | [Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC10_week_3.pdf) | [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf) | |
 | 4 | [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) | <!--[Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)--> Wordt nog aan gewerkt. | |
 | 5 | [Week5.pptx](Presentaties/Presentatie_CSC10_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC10_week_5.pdf) | <!--[Opdrachten Week 5 in Brightspace](https://brightspace.hr.nl/d2l/le/lessons/7517/units/19789)--> Wordt nog aan gewerkt. | |
- 6 t/m 8 | | | Eindopdracht (ook te vinden in [BrightSpace](https://brightspace.hr.nl/d2l/home/69221)): [Eindopdracht 2023.pdf](Opdrachten/Eindopdracht_2023.pdf) met [Nakijkmodel 2023.pdf](Opdrachten/Nakijkmodel_2023.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
+ 6 t/m 8 | | | Eindopdracht (ook te vinden in [BrightSpace](https://brightspace.hr.nl/d2l/home/69221)): [Eindopdracht.pdf](Opdrachten/Eindopdracht.pdf) met [Nakijkmodel.pdf](Opdrachten/Nakijkmodel.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
 
 ## Benodigde software
 
 We maken bij CSC10 gebruik van verschillende softwaretools. Je hebt twee mogelijkheden:
 
-- Je installeert de software op je eigen computer. Dit is de meest flexibele optie, maar vergt wel wat meer werk. Als het klopt heb je Quartus en Modelsim 18.1 al geinstalleerd voor HWP01. 
+- Je installeert de software op je eigen computer. Dit is de meest flexibele optie, maar vergt wel wat meer werk. Als het klopt, heb je Quartus en Modelsim 18.1 al geïnstalleerd voor HWP01. 
 - Je maakt gebruik van een WSL (Windows Subsystem for Linux). Dit bevat Quartus, Modelsim en alle overige applicaties benodigd voor CSC10. Het gebruiken van USB-apparaten vergt een extra stapje om deze door te koppelen aan WSL.
-
-### WSL
-
-<!-- TODO Wordt aangepast door Daniël>
-- Installeer de [VMware Workstation Player](https://www.vmware.com/nl/products/workstation-player/workstation-player-evaluation.html).
-- Gebruik de virtuele machine: [CSC10_vmware_VM.7z](https://hrnl.sharepoint.com/:u:/r/sites/EAS-ELE_CSC10_2022-2023/Lesmateriaal/CSC10_vmware_VM.7z?csf=1&web=1&e=JksmG5) In deze image is alle benodigde software al geïnstalleerd. Er is een account `student` met het wachtwoord `temppwd` en een account `root` met als password `rootstudent`.
-Ingepakt is het 10.6 GB, uitgepakt ongeveer 26 GB (met dank aan Quartus e.d.). Als je de image opent zul je wel eerst je eigen instellingen moeten maken (meer/minder ram, meer/minder CPUs enzovoorts). De partitie en bestandssysteem zijn geminimaliseerd. Als je meer dan 600 MB ruimte wilt hebben kun je de stappen uit opdr 3.10 uitvoeren, maar dan voor `/dev/sda` en `/dev/sda2` in plaats van `/dev/mmcblck0` en `/dev/mmcblck0p2`. Mocht je Windows Subsystem voor Linux aan hebben staan, dan zul je WSL2 tijdelijk uit moeten schakelen als je een ander virtualisatie platform wilt gebruiken (zoals VMWare, Virtualbox etc.). Dit kun je doen met een admin shell en dan:
-
-```powershell
-# opties zijn off | auto
-> bcdedit /set hyperviserlaunchtype off
-```
--->
-Zie de [installatiehandleiding voor WSL](WSL.md).
 
 ### Zelf installeren
 
@@ -72,8 +58,9 @@ De onderstaande installatiebestanden kun je vinden in het CSC10 Team in het mapj
 - [Cyclone V device support.](https://fpgasoftware.intel.com/18.1/?edition=lite&platform=windows)
 - [Intel FPGA Academic Program](https://bitbucket.org/HR_ELEKTRO/csc10/downloads/intel_fpga_upds_setup.exe). Dit programma moet in het directory worden geïnstalleerd waar Quartus is geïnstalleerd. Bij het installeren moet bij “Computer Systems” alleen de DE1-SoC aangevinkt worden.
 
+### WSL
 
-
+Zie, als je in plaats van met de zelfgeïnstalleerd software liever met WSL werkt de [installatiehandleiding voor WSL](WSL.md).
 
 ## Benodigde hardware
 
