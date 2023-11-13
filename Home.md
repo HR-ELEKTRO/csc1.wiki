@@ -62,6 +62,12 @@ De onderstaande installatiebestanden kun je vinden in het CSC10 Team in het mapj
 
 Zie, als je in plaats van met de zelfgeïnstalleerd software liever met WSL werkt de [installatiehandleiding voor WSL](WSL.md).
 
+## Linux Image Week 3
+
+In de opdrachten van week 3 wordt gebruik gemaakt van een Linux omgeving. Deze omgeving wordt opgestart vanaf een Micro-SD kaartje van tenminste 4 GB. De image hiervoor kun je [hier](https://hrnl-my.sharepoint.com/:f:/g/personal/versd_hr_nl/ErkjfqG5_XhAuy2Mq60DIEQB25Y-PV8Vx7jyZEuq560JVg?e=1kZBgp) downloaden. Je kunt het onder Windows flashen met https://win32diskimager.org/ , en onder Linux of MacOS met 
+
+``` dd if=CSC10_arch.img of=/dev/jouwsdkaart bs=1M status=progress oflag=direct conv=sync```
+
 ## Benodigde hardware
 
 We maken bij CSC10 gebruik van de [DE1-SoC van Terasic](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836). Deze krijg je te leen gedurende de hele minor.
