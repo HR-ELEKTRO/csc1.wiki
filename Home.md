@@ -37,9 +37,9 @@ In de pdf-bestanden die je op deze wiki vindt, wordt veel gebruik gemaakt van li
 | 1 | [Week1.pptx](Presentaties/Presentatie_CSC10_week_1.pptx) | [Week1.pdf](Presentaties/Presentatie_CSC10_week_1.pdf) | [Opdrachten Week 1.pdf](Opdrachten/Opdrachten_Week_1.pdf) | |
 | 2 | [Week2.pptx](Presentaties/Presentatie_CSC10_week_2.pptx) | [Week2.pdf](Presentaties/Presentatie_CSC10_week_2.pdf) | [Opdrachten Week 2.pdf](Opdrachten/Opdrachten_Week_2.pdf) | |
 | 3 | [Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC10_week_3.pdf) | [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf) | |
-| 4 | [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) | <!--[Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)--> Wordt nog aan gewerkt. | |
-| 5 | [Week5.pptx](Presentaties/Presentatie_CSC10_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC10_week_5.pdf) | <!--[Opdrachten Week 5 in Brightspace](https://brightspace.hr.nl/d2l/le/lessons/7517/units/19789)--> Wordt nog aan gewerkt. | |
- 6 t/m 8 | | | Eindopdracht (ook te vinden in [BrightSpace](https://brightspace.hr.nl/d2l/home/69221)): [Eindopdracht.pdf](Opdrachten/Eindopdracht.pdf) met [Nakijkmodel.pdf](Opdrachten/Nakijkmodel.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
+| 4 | [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) | [Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf) | |
+| 5 | [Week5.pptx](Presentaties/Presentatie_CSC10_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC10_week_5.pdf) | <!-- TODO aanpassen voor nieuw cursusjaar-->[Opdrachten Week 5 in Brightspace](https://brightspace.hr.nl/d2l/le/lessons/69221/units/263374) | |
+ 6 t/m 8 | | | Eindopdracht (ook te vinden in <!-- TODO aanpassen voor nieuw cursusjaar-->[BrightSpace](https://brightspace.hr.nl/d2l/home/69221)): [Eindopdracht.pdf](Opdrachten/Eindopdracht.pdf) met [Nakijkmodel.pdf](Opdrachten/Nakijkmodel.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
 
 ## Benodigde software
 
