@@ -5,13 +5,10 @@
 In dit repository zijn de cursushandleiding, de opdrachten en de PowerPoint presentaties opgenomen die bij de cursus CSC10 (Configurable System On Chip) van de minor Embedded Systems van de Hogeschool Rotterdam gebruikt worden.
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-De lessen van deze cursus worden online gegeven in [MS Teams](https://teams.microsoft.com/l/team/19%3a5kZEzw8y6Pt-Oxy7zjowpHcyhwgEqXiEOVmZd0AL5m41%40thread.tacv2/conversations?groupId=7644acf0-907d-4b1a-8809-de9c1fad84e7&tenantId=ca6fbace-7cba-4d53-8681-a06284f7ff46).
+De lessen van deze cursus worden online gegeven in [MS Teams](https://teams.microsoft.com/l/team/19%3A-fXU8kJPe8tE8LrSlrE4kyMZedDLZgAoayxGmBaWY_41%40thread.tacv2/conversations?groupId=adfa981a-89d8-485f-b90c-bced68ea2a57&tenantId=ca6fbace-7cba-4d53-8681-a06284f7ff46).
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-Je voortgang wordt bijgehouden in [BrightSpace](https://brightspace.hr.nl/d2l/home/69221). Daar vind je ook de eindopdracht en het bijbehorende beoordelingsmodel.
-
-<!-- TODO aanpassen voor nieuw cursusjaar-->
-**Let op! Deze wiki is nog niet volledig voor studiejaar 2023-2024.**
+Je voortgang wordt bijgehouden in [BrightSpace](https://brightspace.hr.nl/d2l/home/112081). Daar vind je ook de eindopdracht en het bijbehorende beoordelingsmodel.
 
 De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeteringen en suggesties zijn altijd welkom! Maak als je ons feedback wilt geven een [issue](https://bitbucket.org/HR_ELEKTRO/csc10/issues) aan.
 
@@ -32,14 +29,14 @@ In de pdf-bestanden die je op deze wiki vindt, wordt veel gebruik gemaakt van li
 
 ## Weekplanning
 
-| Week | PowerPoint | Pdf | Opdrachten | Opmerkingen en verwijzingen |
-| ---- | ---------- | --- | ---------- | --------------------------- |
-| 1 | [Week1.pptx](Presentaties/Presentatie_CSC10_week_1.pptx) | [Week1.pdf](Presentaties/Presentatie_CSC10_week_1.pdf) | [Opdrachten Week 1.pdf](Opdrachten/Opdrachten_Week_1.pdf) | |
-| 2 | [Week2.pptx](Presentaties/Presentatie_CSC10_week_2.pptx) | [Week2.pdf](Presentaties/Presentatie_CSC10_week_2.pdf) | [Opdrachten Week 2.pdf](Opdrachten/Opdrachten_Week_2.pdf) | |
-| 3 | [Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC10_week_3.pdf) | [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf) | |
-| 4 | [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) | [Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf) | |
-| 5 | [Week5.pptx](Presentaties/Presentatie_CSC10_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC10_week_5.pdf) | <!-- TODO aanpassen voor nieuw cursusjaar-->[Opdrachten Week 5 in Brightspace](https://brightspace.hr.nl/d2l/le/lessons/69221/units/263374) | |
- 6 t/m 8 | | | Eindopdracht (ook te vinden in <!-- TODO aanpassen voor nieuw cursusjaar-->[BrightSpace](https://brightspace.hr.nl/d2l/home/69221)): [Eindopdracht.pdf](Opdrachten/Eindopdracht.pdf) met [Nakijkmodel.pdf](Opdrachten/Nakijkmodel.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
+| Week    | PowerPoint                                               | Pdf                                                    | Opdrachten                                                                                                                                                                                                                             | Opmerkingen en verwijzingen                               |
+| ------- | -------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| 1       | [Week1.pptx](Presentaties/Presentatie_CSC10_week_1.pptx) | [Week1.pdf](Presentaties/Presentatie_CSC10_week_1.pdf) | [Opdrachten Week 1.pdf](Opdrachten/Opdrachten_Week_1.pdf)                                                                                                                                                                              |                                                           |
+| 2       | [Week2.pptx](Presentaties/Presentatie_CSC10_week_2.pptx) | [Week2.pdf](Presentaties/Presentatie_CSC10_week_2.pdf) | [Opdrachten Week 2.pdf](Opdrachten/Opdrachten_Week_2.pdf)                                                                                                                                                                              |                                                           |
+| 3       | [Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC10_week_3.pdf) | [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf)                                                                                                                                                                              |                                                           |
+| 4       | [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) | [Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)                                                                                                                                                                              |                                                           |
+| 5       | [Week5.pptx](Presentaties/Presentatie_CSC10_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC10_week_5.pdf) | <!-- TODO aanpassen voor nieuw cursusjaar-->[Opdrachten Week 5 in Brightspace](https://brightspace.hr.nl/d2l/le/lessons/112081/units/575617)                                                                                            |                                                           |
+| 6 t/m 8 |                                                          |                                                        | Eindopdracht (ook te vinden in <!-- TODO aanpassen voor nieuw cursusjaar-->[BrightSpace](https://brightspace.hr.nl/d2l/home/112081)): [Eindopdracht.pdf](Opdrachten/Eindopdracht.pdf) met [Nakijkmodel.pdf](Opdrachten/Nakijkmodel.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
 
 ## Benodigde software
 
@@ -51,7 +48,7 @@ We maken bij CSC10 gebruik van verschillende softwaretools. Je hebt twee mogelij
 ### Zelf installeren
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-De onderstaande installatiebestanden kun je vinden in het CSC10 Team in het mapje "Lesmateriaal", ook bereikbaar via [Sharepoint](https://hrnl.sharepoint.com/sites/EAS-ELE_CSC10_2023-2024/Lesmateriaal/Forms/AllItems.aspx).
+De onderstaande installatiebestanden kun je vinden in het CSC10 Team in het mapje "Lesmateriaal", ook bereikbaar via [Sharepoint](https://hrnl.sharepoint.com/sites/EAS-ELE_CSC10_2024-2025/Lesmateriaal/Forms/AllItems.aspx).
 
 - [Quartus Prime Lite Edition versie 18.1](https://fpgasoftware.intel.com/18.1/?edition=lite&platform=windows). Let op! Dit is niet de laatste versie, maar we gebruiken deze versie omdat deze versie Nios II EDS ondersteund zonder dat Windows Subsystem for Linux nodig is en zonder dat Eclipse handmatig apart geïnstalleerd moet worden.
 - ModelSim-Intel FPGA Edition, wordt automatisch geïnstalleerd als je Quartus Prime Lite Edition installeert.
@@ -70,11 +67,16 @@ In de opdrachten van week 3 wordt gebruik gemaakt van een Linux omgeving. Deze o
 
 ## Benodigde hardware
 
-We maken bij CSC10 gebruik van de [DE1-SoC van Terasic](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836). Deze krijg je te leen gedurende de hele minor.
+We maken bij HWP01 gebruik van de [DE1-SoC van Terasic](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836). Deze krijg je te leen gedurende de hele minor.
 
 [DE1-SoC Board resources](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=836&PartNo=4)
-- [DE1-SoC User Manual revisie C](Docs/DE1-SoC_User_manual_revd.pdf) borden 1 t/m 15.
-- [DE1-SoC User Manual revisie G](Docs/DE1-SoC_User_manual_revf.pdf) borden 16 t/m 50.
+
+- [DE1-SoC User Manual revisie C](docs/DE1-SoC_User_manual_revc.pdf) borden 1 t/m 15.
+- [DE1-SoC Schematics revisie C](docs/DE1-SoC_schematics_revc.pdf) borden 1 t/m 15.
+- [DE1-SoC User Manual revisie G](docs/DE1-SoC_User_manual_revf.pdf) borden 16 t/m 50.
+- [DE1-SoC Schematics revisie G](docs/DE1-SoC_Schematics_revf.pdf) borden 16 t/m 50.
+- [DE1-SoC User Manual revisie H](docs/DE1-SoC_User_manual_revh.pdf) borden 51 t/m 75.
+- [DE1-SoC Schematics revisie H](docs/DE1-SoC_Schematics_revh.pdf) borden 51 t/m 75.
 
 ## Literatuur
 
