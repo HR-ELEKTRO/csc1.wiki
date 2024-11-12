@@ -2,11 +2,13 @@
 
 # Software benodigd voor CSC10
 
-CSC10 maakt gebruik van de HPW01 software, en nog een aantal kleine programmatjes. Er is een WSL-image opgezet om alle software via WSL te draaien.
+CSC10 maakt gebruik van de HPW01 software, en nog een aantal kleine programmatjes. Er is een WSL-image opgezet om alle software via WSL te draaien. De Quartusomgeving lijkt sneller te werken onder Linux dan Windows.
 
 De stappen gaan ervan uit dat jouw Windows systeem [up-to-date is met de laatste windows-update versies](https://support.microsoft.com/en-us/windows/get-the-latest-windows-update-7d20e88c-0568-483a-37bc-c3885390d212) en [virtualisatie aan heeft staan](https://thegeekpage.com/how-to-check-if-virtualization-is-enabled-in-windows-10/).
 
 # WSL installeren
+Mocht je al eens WSL hebben gebruikt, of recentlijk docker, dan kun je meteen de CSC distributie installeren. Als je WSL voor het eerst gebruikt voer de volgende twee stappen dan uit:
+
 ## Open een CMD venster met administratierechten:
 
 ![](figs/cmd_admin.png)
@@ -55,7 +57,7 @@ De Altera USB Blaster 2 heeft twee identifiers. In eerste instantie 09fb:6810 en
 $ quartus_pgm -l
 ```
 
-4. De USB identifier zal nu veranderen. Selecteer nu de nieuwe Blaster in de WSL USB GUI en voeg ook deze toe met auto-attach. Zie onderstaand figuur.
+4. De USB identifier zal nu veranderen en als het klopt zie je in WSL USB GUI nu een ander Altera USB device veschijnen. Als dit niet gebeurt kan het helpen het Altera bordje even uit en aan te zetten. Selecteer nu de nieuwe Blaster in de WSL USB GUI en voeg ook deze toe met auto-attach. Zie onderstaand figuur.
 
 ![](figs/wsl_usb.png)
 
@@ -63,4 +65,22 @@ $ quartus_pgm -l
 
 ![](figs/wsl_usb_quartus.png)
 
+Onderstaande video toont wat er nu zou moeten gebeuren wanneer je het bordje uit en aan zet:
+
+![](figs/wsl_usb_video.gif)
+
 Mocht je Altera met ID 6010 niet tegenkomen onder linux dan kun je het beste even VersD taggen om te kijken wat er mis gaat.
+
+# High DPI Scaling
+
+Op schermen met een hoge resolutie kunnen de applicaties klein uitvallen, dit is een gevolg van hoe WSL grafische applicaties laat zien via het remote desktop protocol. Er zijn dan twee alternatieve opties:
+1. Verander de font-size in quartus van 10 naar bijvoorbeeld 14, dan is in ieder geval alle tekst goed leesbaar.
+2. Zet scaling voor het hele systeeem aan. Nadeel is dat de tekst in applicaties dan vaak wazig wordt, maar alles wordt groter.
+   Om de scaling aan te zetten kun je onder je windows user directory (`%HOMEPATH%`) een bestandje aanmaken met de naam `.wslgconfig`
+   In dit bestand zet je het volgende:
+   ```wslgconfig
+   [system-distro-env]
+   WESTON_RDP_FRACTIONAL_HI_DPI_SCALING=true   
+   ``` 
+   Vervolgens sluit je wsl af door in de linux shell `wsl.exe --shutdown` te typen en vervolgens WSL weer op te starten.
+   Mocht je het weer uit willen zetten dan kun je het bestandje verwijderen of de waarde op false zetten.
