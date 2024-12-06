@@ -71,12 +71,12 @@ We maken bij CSC10 gebruik van de [DE1-SoC van Terasic](https://www.terasic.com.
 
 [DE1-SoC Board resources](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=836&PartNo=4)
 
-- [DE1-SoC User Manual revisie C](docs/DE1-SoC_User_manual_revc.pdf) borden 1 t/m 15.
-- [DE1-SoC Schematics revisie C](docs/DE1-SoC_schematics_revc.pdf) borden 1 t/m 15.
-- [DE1-SoC User Manual revisie G](docs/DE1-SoC_User_manual_revf.pdf) borden 16 t/m 50.
-- [DE1-SoC Schematics revisie G](docs/DE1-SoC_Schematics_revf.pdf) borden 16 t/m 50.
-- [DE1-SoC User Manual revisie H](docs/DE1-SoC_User_manual_revh.pdf) borden 51 t/m 75.
-- [DE1-SoC Schematics revisie H](docs/DE1-SoC_Schematics_revh.pdf) borden 51 t/m 75.
+- [DE1-SoC User Manual revisie C](Docs/DE1-SoC_User_manual_revc.pdf) borden 1 t/m 15.
+- [DE1-SoC Schematics revisie C](Docs/DE1-SoC_schematics_revc.pdf) borden 1 t/m 15.
+- [DE1-SoC User Manual revisie G](Docs/DE1-SoC_User_manual_revf.pdf) borden 16 t/m 50.
+- [DE1-SoC Schematics revisie G](Docs/DE1-SoC_Schematics_revf.pdf) borden 16 t/m 50.
+- [DE1-SoC User Manual revisie H](Docs/DE1-SoC_User_manual_revh.pdf) borden 51 t/m 75.
+- [DE1-SoC Schematics revisie H](Docs/DE1-SoC_Schematics_revh.pdf) borden 51 t/m 75.
 
 ## Literatuur
 
