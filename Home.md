@@ -14,8 +14,8 @@ De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeter
 
 ## Cursushandleiding
 
-- [Cursushandleiding_CSC10.pdf](Cursushandleiding/Cursushandleiding_CSC10.pdf) om dubbelzijdig af te drukken.
-- [Cursushandleiding_CSC10_ebook.pdf](Cursushandleiding/Cursushandleiding_CSC10_ebook.pdf) om online te bekijken.
+- [Cursushandleiding_CSC10.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Cursushandleiding/Cursushandleiding_CSC10.pdf) om dubbelzijdig af te drukken.
+- [Cursushandleiding_CSC10_ebook.pdf](https://bitbucket.org/HR_ELEKTRO/csc10/wiki/Cursushandleiding/Cursushandleiding_CSC10_ebook.pdf) om online te bekijken.
 
 ## Voor je begint: pas je browserinstellingen aan!
 
