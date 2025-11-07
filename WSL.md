@@ -11,7 +11,7 @@ Mocht je al eens WSL hebben gebruikt, of recentlijk docker, dan kun je meteen de
 
 ## Open een CMD venster met administratierechten:
 
-![](figs/cmd_admin.png)
+![](https://bitbucket.org/HR_ELEKTRO/csc10/wiki/figs/cmd_admin.png)
 
 ## Voer het volgende commando uit:
 `wsl --install --no-distribution`
