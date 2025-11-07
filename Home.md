@@ -57,7 +57,7 @@ De onderstaande installatiebestanden kun je vinden in het CSC10 Team in het mapj
 
 ### WSL
 
-Zie, als je in plaats van met de zelfgeïnstalleerd software liever met WSL werkt de [installatiehandleiding voor WSL](WSL.md).
+Zie, als je in plaats van met de zelfgeïnstalleerd software liever met WSL werkt, de [installatiehandleiding voor WSL](WSL.md).
 
 ## Linux Image Week 3
 
