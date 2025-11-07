@@ -15,7 +15,7 @@ De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeter
 ## Cursushandleiding
 
 - [Cursushandleiding_CSC10.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Cursushandleiding/Cursushandleiding_CSC10.pdf) om dubbelzijdig af te drukken.
-- [Cursushandleiding_CSC10_ebook.pdf](https://bitbucket.org/HR_ELEKTRO/csc10/wiki/Cursushandleiding/Cursushandleiding_CSC10_ebook.pdf) om online te bekijken.
+- [Cursushandleiding_CSC10_ebook.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Cursushandleiding/Cursushandleiding_CSC10_ebook.pdf) om online te bekijken.
 
 ## Voor je begint: pas je browserinstellingen aan!
 
@@ -31,12 +31,12 @@ In de pdf-bestanden die je op deze wiki vindt, wordt veel gebruik gemaakt van li
 
 | Week    | PowerPoint                                               | Pdf                                                    | Opdrachten                                                                                                                                                                                                                             | Opmerkingen en verwijzingen                               |
 | ------- | -------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| 1       | [Week1.pptx](Presentaties/Presentatie_CSC10_week_1.pptx) | [Week1.pdf](Presentaties/Presentatie_CSC10_week_1.pdf) | [Opdrachten Week 1.pdf](Opdrachten/Opdrachten_Week_1.pdf)                                                                                                                                                                              |                                                           |
-| 2       | [Week2.pptx](Presentaties/Presentatie_CSC10_week_2.pptx) | [Week2.pdf](Presentaties/Presentatie_CSC10_week_2.pdf) | [Opdrachten Week 2.pdf](Opdrachten/Opdrachten_Week_2.pdf)                                                                                                                                                                              |                                                           |
-| 3       | [Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC10_week_3.pdf) | [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf)                                                                                                                                                                              |                                                           |
-| 4       | [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC10_week_4.pdf) | [Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)                                                                                                                                                                              |                                                           |
-| 5       | [Week5.pptx](Presentaties/Presentatie_CSC10_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC10_week_5.pdf) | <!-- TODO aanpassen voor nieuw cursusjaar-->[Opdrachten Week 5 in Brightspace](https://brightspace.hr.nl/d2l/le/lessons/112081/units/575617)                                                                                            |                                                           |
-| 6 t/m 8 |                                                          |                                                        | Eindopdracht (ook te vinden in <!-- TODO aanpassen voor nieuw cursusjaar-->[BrightSpace](https://brightspace.hr.nl/d2l/home/112081)): [Eindopdracht.pdf](Opdrachten/Eindopdracht.pdf) met [Nakijkmodel.pdf](Opdrachten/Nakijkmodel.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
+| 1       | [Week1.pptx](Presentaties/Presentatie_CSC10_week_1.pptx) | [Week1.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Presentaties/Presentatie_CSC10_week_1.pdf) | [Opdrachten Week 1.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Opdrachten/Opdrachten_Week_1.pdf)                                                                                                                                                                              |                                                           |
+| 2       | [Week2.pptx](Presentaties/Presentatie_CSC10_week_2.pptx) | [Week2.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Presentaties/Presentatie_CSC10_week_2.pdf) | [Opdrachten Week 2.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Opdrachten/Opdrachten_Week_2.pdf)                                                                                                                                                                              |                                                           |
+| 3       | [Week3.pptx](Presentaties/Presentatie_CSC10_week_3.pptx) | [Week3.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Presentaties/Presentatie_CSC10_week_3.pdf) | [Opdrachten Week 3.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Opdrachten/Opdrachten_Week_3.pdf)                                                                                                                                                                              |                                                           |
+| 4       | [Week4.pptx](Presentaties/Presentatie_CSC10_week_4.pptx) | [Week4.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Presentaties/Presentatie_CSC10_week_4.pdf) | [Opdrachten Week 4.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Opdrachten/Opdrachten_Week_4.pdf)                                                                                                                                                                              |                                                           |
+| 5       | [Week5.pptx](Presentaties/Presentatie_CSC10_week_5.pptx) | [Week5.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Presentaties/Presentatie_CSC10_week_5.pdf) | <!-- TODO aanpassen voor nieuw cursusjaar-->[Opdrachten Week 5 in Brightspace](https://brightspace.hr.nl/d2l/le/lessons/112081/units/575617)                                                                                            |                                                           |
+| 6 t/m 8 |                                                          |                                                        | Eindopdracht (ook te vinden in <!-- TODO aanpassen voor nieuw cursusjaar-->[BrightSpace](https://brightspace.hr.nl/d2l/home/112081)): [Eindopdracht.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Opdrachten/Eindopdracht.pdf) met [Nakijkmodel.pdf](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Opdrachten/Nakijkmodel.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
 
 ## Benodigde software
 
@@ -71,18 +71,18 @@ We maken bij CSC10 gebruik van de [DE1-SoC van Terasic](https://www.terasic.com.
 
 [DE1-SoC Board resources](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=836&PartNo=4)
 
-- [DE1-SoC User Manual revisie C](Docs/DE1-SoC_User_manual_revc.pdf) borden 1 t/m 15.
-- [DE1-SoC Schematics revisie C](Docs/DE1-SoC_schematics_revc.pdf) borden 1 t/m 15.
-- [DE1-SoC User Manual revisie G](Docs/DE1-SoC_User_manual_revf.pdf) borden 16 t/m 50.
-- [DE1-SoC Schematics revisie G](Docs/DE1-SoC_Schematics_revf.pdf) borden 16 t/m 50.
-- [DE1-SoC User Manual revisie H](Docs/DE1-SoC_User_manual_revh.pdf) borden 51 t/m 75.
-- [DE1-SoC Schematics revisie H](Docs/DE1-SoC_Schematics_revh.pdf) borden 51 t/m 75.
+- [DE1-SoC User Manual revisie C](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Docs/DE1-SoC_User_manual_revc.pdf) borden 1 t/m 15.
+- [DE1-SoC Schematics revisie C](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Docs/DE1-SoC_schematics_revc.pdf) borden 1 t/m 15.
+- [DE1-SoC User Manual revisie G](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Docs/DE1-SoC_User_manual_revf.pdf) borden 16 t/m 50.
+- [DE1-SoC Schematics revisie G](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Docs/DE1-SoC_Schematics_revf.pdf) borden 16 t/m 50.
+- [DE1-SoC User Manual revisie H](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Docs/DE1-SoC_User_manual_revh.pdf) borden 51 t/m 75.
+- [DE1-SoC Schematics revisie H](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Docs/DE1-SoC_Schematics_revh.pdf) borden 51 t/m 75.
 
 ## Literatuur
 
 - Aanbevolen wordt (zoals bij [HWP01](https://bitbucket.org/HR_ELEKTRO/hwp01/wiki/Home)): Volnei A. Pedroni. *[Circuit Design and Simulation with VHDL](https://mitpress.mit.edu/9780262042642/circuit-design-with-vhdl/)*. 3de ed. The MIT Pres, 2020. ISBN: 978-0-262-04264-2. (Tweede editie is ook bruikbaar.)
-- Bryan Mealy en Fabrizio Tappero. [*Free Range VHDL*](Boeken/free_range_vhdl.pdf). Release 1.21. freerangefactory.org, 2018. Een **gratis** beschikbaar boek over VHDL.
-- Jean J. Labrosse. *[μC/OS II The Real-Time Kernel - User's Manual](Boeken/100-uC-OS-II-003.pdf)*. Micriμm Press, 2015. Een **gratis** beschikbaar boek over het RTOS μC/OS-II.
+- Bryan Mealy en Fabrizio Tappero. [*Free Range VHDL*](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Boeken/free_range_vhdl.pdf). Release 1.21. freerangefactory.org, 2018. Een **gratis** beschikbaar boek over VHDL.
+- Jean J. Labrosse. *[μC/OS II The Real-Time Kernel - User's Manual](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Boeken/100-uC-OS-II-003.pdf)*. Micriμm Press, 2015. Een **gratis** beschikbaar boek over het RTOS μC/OS-II.
 
 ## Extra informatie
 
