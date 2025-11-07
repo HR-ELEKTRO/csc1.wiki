@@ -5,10 +5,10 @@
 In dit repository zijn de cursushandleiding, de opdrachten en de PowerPoint presentaties opgenomen die bij de cursus CSC10 (Configurable System On Chip) van de minor Embedded Systems van de Hogeschool Rotterdam gebruikt worden.
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-De lessen van deze cursus worden online gegeven in [MS Teams](https://teams.microsoft.com/l/team/19%3A-fXU8kJPe8tE8LrSlrE4kyMZedDLZgAoayxGmBaWY_41%40thread.tacv2/conversations?groupId=adfa981a-89d8-485f-b90c-bced68ea2a57&tenantId=ca6fbace-7cba-4d53-8681-a06284f7ff46).
+De lessen van deze cursus worden online gegeven in [MS Teams](https://teams.microsoft.com/l/team/19%3ATBEEWlM59mL_0-4FWjjafyNRR5iv5noo9Qxn7PLBb9s1%40thread.tacv2/conversations?groupId=ffa516b2-9c6b-4b03-994a-3e73f0fdda7d&tenantId=ca6fbace-7cba-4d53-8681-a06284f7ff46).
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-Je voortgang wordt bijgehouden in [BrightSpace](https://brightspace.hr.nl/d2l/home/112081). Daar vind je ook de eindopdracht en het bijbehorende beoordelingsmodel.
+Je voortgang wordt bijgehouden in [BrightSpace](https://brightspace.hr.nl/d2l/home/196152). Daar vind je ook de eindopdracht en het bijbehorende beoordelingsmodel.
 
 De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeteringen en suggesties zijn altijd welkom! Maak als je ons feedback wilt geven een [issue](https://bitbucket.org/HR_ELEKTRO/csc10/issues) aan.
 
@@ -48,7 +48,7 @@ We maken bij CSC10 gebruik van verschillende softwaretools. Je hebt twee mogelij
 ### Zelf installeren
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-De onderstaande installatiebestanden kun je vinden in het CSC10 Team in het mapje "Lesmateriaal", ook bereikbaar via [Sharepoint](https://hrnl.sharepoint.com/sites/EAS-ELE_CSC10_2024-2025/Lesmateriaal/Forms/AllItems.aspx).
+De onderstaande installatiebestanden kun je vinden in het CSC10 Team in het mapje "Lesmateriaal", ook bereikbaar via [Sharepoint](https://hrnl.sharepoint.com/sites/EAS-EAS-ELE_CSC10_2025-2026/Lesmateriaal/Forms/AllItems.aspx).
 
 - [Quartus Prime Lite Edition versie 18.1](https://fpgasoftware.intel.com/18.1/?edition=lite&platform=windows). Let op! Dit is niet de laatste versie, maar we gebruiken deze versie omdat deze versie Nios II EDS ondersteund zonder dat Windows Subsystem for Linux nodig is en zonder dat Eclipse handmatig apart geïnstalleerd moet worden.
 - ModelSim-Intel FPGA Edition, wordt automatisch geïnstalleerd als je Quartus Prime Lite Edition installeert.
@@ -82,7 +82,7 @@ We maken bij CSC10 gebruik van de [DE1-SoC van Terasic](https://www.terasic.com.
 
 - Aanbevolen wordt (zoals bij [HWP01](https://bitbucket.org/HR_ELEKTRO/hwp01/wiki/Home)): Volnei A. Pedroni. *[Circuit Design and Simulation with VHDL](https://mitpress.mit.edu/9780262042642/circuit-design-with-vhdl/)*. 3de ed. The MIT Pres, 2020. ISBN: 978-0-262-04264-2. (Tweede editie is ook bruikbaar.)
 - Bryan Mealy en Fabrizio Tappero. [*Free Range VHDL*](Boeken/free_range_vhdl.pdf). Release 1.21. freerangefactory.org, 2018. Een **gratis** beschikbaar boek over VHDL.
-- Jean J. Labrosse. *[μC/OS II The Real-Time Kernel - User's Manual](Boeken/100-uC-OS-II-003.pdf)*. Micriμm Press, 2015. Een gratis beschikbaar boek over het RTOS μC/OS-II.
+- Jean J. Labrosse. *[μC/OS II The Real-Time Kernel - User's Manual](Boeken/100-uC-OS-II-003.pdf)*. Micriμm Press, 2015. Een **gratis** beschikbaar boek over het RTOS μC/OS-II.
 
 ## Extra informatie
 
