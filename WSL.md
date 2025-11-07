@@ -16,7 +16,7 @@ Mocht je al eens WSL hebben gebruikt, of recentlijk docker, dan kun je meteen de
 ## Voer het volgende commando uit:
 `wsl --install --no-distribution`
 
-![](figs/wsl_install_cmd.png)
+![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/wsl_install_cmd.png)
 
 Als er om administratie rechten wordt gevraagd kun je deze accepteren.
 `Start de computer nu opnieuw op.`
@@ -24,11 +24,11 @@ Als er om administratie rechten wordt gevraagd kun je deze accepteren.
 ## CSC distributie installeren
 De docent heeft een image gemaakt op basis van Arch Linux waar de benodigde software op is geïnstalleerd. Download de bestanden uit [deze folder](https://hrnl-my.sharepoint.com/:f:/g/personal/versd_hr_nl/ElmzAaxu9TZOlyN6tIEok9MBMcmd557n3UN4lOJhUXhkTA?e=zRY36a) en zet deze in bijvoorbeeld `c:\csc10_wsl\` of `%HOMEPATH%`. De hele WSL machine zal zich in deze map bevinden. Pak ook het CSC10.zip bestandje uit in die map. Voer het `csc_registreren` script uit door erop te dubbelklikken, dit installeert de CSC distributie. Dit kan even duren dus heb geduld.
 
-![](figs/csc_map.png)
+![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/csc_map.png)
 
 Je kunt controleren of het is gelukt door via het start menu "WSL" uit te voeren. Het wachtwoord van de gebruiker is "csc". 
 
-![](figs/wsl_csc.png)
+![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/wsl_csc.png)
 
 In de gebruikersmap staat een bestandje LEESMIJ met de commando's die je nodig hebt voor CSC10. Dit kun je openen met
 
@@ -40,7 +40,7 @@ In de Windows CSC map kun je het backup.ext4.vhdx.gz bestand verwijderen om mete
 ## USB drivers
 Mocht je de DE1-SoC nog niet gebruikt hebben op de betreffende PC, dan zul je even de drivers moeten installeren. Pak usb-blast-ii.zip uit naar een folder. Rechterklik op usbblasterii.inf en kies voor "installeren"
 
-![](figs/install_driver.png)
+![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/install_driver.png)
 
 ## USB koppeling met WSL
 
@@ -59,15 +59,15 @@ $ quartus_pgm -l
 
 4. De USB identifier zal nu veranderen en als het klopt zie je in WSL USB GUI nu een ander Altera USB device veschijnen. Als dit niet gebeurt kan het helpen het Altera bordje even uit en aan te zetten. Selecteer nu de nieuwe Blaster in de WSL USB GUI en voeg ook deze toe met auto-attach. Zie onderstaand figuur.
 
-![](figs/wsl_usb.png)
+![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/wsl_usb.png)
 
 5. Voer nogmaals het commando van stap 3 uit. Je zou onderstaand resultaat moeten zien. Nu beide apparaten in de "Auto Attach Profiles" staan hoef je voortaan alleen de WSL USB GUI te starten en de rest gebeurd automatisch.
 
-![](figs/wsl_usb_quartus.png)
+![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/wsl_usb_quartus.png)
 
 Onderstaande video toont wat er nu zou moeten gebeuren wanneer je het bordje uit en aan zet:
 
-![](figs/wsl_usb_video.gif)
+![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/wsl_usb_video.gif)
 
 Mocht je Altera met ID 6010 niet tegenkomen onder linux dan kun je het beste even VersD taggen om te kijken wat er mis gaat.
 
