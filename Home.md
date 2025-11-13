@@ -87,4 +87,5 @@ We maken bij CSC10 gebruik van de [DE1-SoC van Terasic](https://www.terasic.com.
 ## Extra informatie
 
 - [Intel® FPGA technology tutorials](https://software.intel.com/content/www/us/en/develop/topics/fpga-academic/learn/tutorials.html).
+- [Overzicht van de IP cores uit het Intel University Program die bruikbaar zijn voor de DE1-SoC](academic-materials-ip-cores.md).
 - ...
