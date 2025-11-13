@@ -22,9 +22,20 @@ Als er om administratie rechten wordt gevraagd kun je deze accepteren.
 `Start de computer nu opnieuw op.`
 
 ## CSC distributie installeren
-De docent heeft een image gemaakt op basis van Arch Linux waar de benodigde software op is geïnstalleerd. Download de bestanden uit [deze folder](https://hrnl-my.sharepoint.com/:f:/g/personal/versd_hr_nl/ElmzAaxu9TZOlyN6tIEok9MBMcmd557n3UN4lOJhUXhkTA?e=zRY36a) en zet deze in bijvoorbeeld `c:\csc10_wsl\` of `%HOMEPATH%`. De hele WSL machine zal zich in deze map bevinden. Pak ook het CSC10.zip bestandje uit in die map. Voer het `csc_registreren` script uit door erop te dubbelklikken, dit installeert de CSC distributie. Dit kan even duren dus heb geduld.
+De docent heeft een image gemaakt op basis van Arch Linux waar de benodigde software op is geïnstalleerd. Download de bestanden uit [deze folder](https://hrnl-my.sharepoint.com/:f:/g/personal/versd_hr_nl/ElmzAaxu9TZOlyN6tIEok9MBMcmd557n3UN4lOJhUXhkTA?e=zRY36a) en zet deze in bijvoorbeeld `c:\csc10_wsl\` of `%HOMEPATH%`. De hele WSL machine zal zich in deze map bevinden. Pak ook het CSC10.zip bestandje uit in die map. Voer het `csc_registreren` script uit door erop te dubbelklikken, of voer de volgende commando's handmatig uit:
 
-![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/csc_map.png)
+``` PS
+wsl.exe --import CSC10 . csc10_image.tar.gz
+wsl.exe --manage CSC10 --set-default-user csc
+```
+
+om de csc10 image te installeren. Eventueel kun je het ook als standaard instellen:
+
+``` PS
+wsl.exe --set-default CSC10
+```
+<!-- 
+![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/csc_map.png) -->
 
 Je kunt controleren of het is gelukt door via het start menu "WSL" uit te voeren. Het wachtwoord van de gebruiker is "csc". 
 
@@ -34,7 +45,7 @@ In de gebruikersmap staat een bestandje LEESMIJ met de commando's die je nodig h
 
 ```$ less LEESMIJ```
 
-In de Windows CSC map kun je het backup.ext4.vhdx.gz bestand verwijderen om meteen wat schijfruimte vrij te geven.
+In de Windows CSC map kun je het csc10_image.tar.gz bestand verwijderen om meteen wat schijfruimte vrij te geven.
 
 # USB
 ## USB drivers
@@ -75,7 +86,7 @@ Mocht je Altera met ID 6010 niet tegenkomen onder linux dan kun je het beste eve
 
 Op schermen met een hoge resolutie kunnen de applicaties klein uitvallen, dit is een gevolg van hoe WSL grafische applicaties laat zien via het remote desktop protocol. Er zijn dan twee alternatieve opties:
 1. Verander de font-size in quartus van 10 naar bijvoorbeeld 14, dan is in ieder geval alle tekst goed leesbaar.
-2. Zet scaling voor het hele systeeem aan. Nadeel is dat de tekst in applicaties dan vaak wazig wordt, maar alles wordt groter.
+2. Zet scaling voor het hele systeem aan. Nadeel is dat de tekst in applicaties dan vaak wazig wordt, maar alles wordt groter.
    Om de scaling aan te zetten kun je onder je windows user directory (`%HOMEPATH%`) een bestandje aanmaken met de naam `.wslgconfig`
    In dit bestand zet je het volgende:
    ```wslgconfig
