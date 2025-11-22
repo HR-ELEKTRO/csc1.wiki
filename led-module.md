@@ -118,7 +118,7 @@ als de driver wordt geladen (`init_handler`) en verwijderd (`clean_handler`).
 Deze functies worden aangeroepen door de kernel wanneer een device wordt gevonden in
 de devicetree die overeenkomt met de driver (op basis van het `compatible` veld).
 
-In de functie `init_handler` wordt het character device `/dev/leds` aangemaakt en
+In de functie [`init_handler`](#markdown-header-functie-init_handler) wordt het character device `/dev/leds` aangemaakt en
 wordt het adres van de PIO-module opgeslagen in de globale pointer `PIO_ptr`.
 In de functie `clean_handler` wordt het character device weer verwijderd.
 
