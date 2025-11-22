@@ -120,10 +120,10 @@ de devicetree die overeenkomt met de driver (op basis van het `compatible` veld)
 
 In de functie [`init_handler`](#markdown-header-functie-init_handler) wordt het character device `/dev/leds` aangemaakt en
 wordt het adres van de PIO-module opgeslagen in de globale pointer `PIO_ptr`.
-In de functie `clean_handler` wordt het character device weer verwijderd.
+In de functie [`clean_handler`](#markdown-header-functie-clean_handler) wordt het character device weer verwijderd.
 
-De functies `my_dev_open`, `my_dev_release` en `my_dev_write` worden aangeroepen als een user space programma het character device opent, sluit, of beschrijft.
-Deze koppelingen worden gemaakt in de [struct my_dev_fops](https://elixir.bootlin.com/linux/v6.6/source/include/linux/fs.h#L1852).
+De functies [`my_dev_open`](#markdown-header-functie-my_dev_open), [`my_dev_release`](#markdown-header-functie-my_dev_release) en [`my_dev_write`](#markdown-header-functie-my_dev_write) worden aangeroepen als een user space programma het character device opent, sluit, of beschrijft.
+Deze koppelingen worden gemaakt in de [struct file_operations](https://elixir.bootlin.com/linux/v6.6/source/include/linux/fs.h#L1852)[`my_dev_fops`](#markdown-header-globale-variabelen-en-structuren).
 Er zijn nog meer koppelingen mogelijk, zoals lezen (`.read`), maar deze zijn in deze character device niet geïmplementeerd.
 
 ## Globale variabelen en structuren
