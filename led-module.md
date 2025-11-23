@@ -25,7 +25,9 @@ Om vanuit user space programma's gebruikt te kunnen maken van onze kernel module
 Door onze driver een character device aan te laten maken wordt er onder de `/dev` map een virtuele file aangemaakt waar een user space programma of terminal naar kan schrijven en lezen.
 De kernel module ziet deze schrijf- en leesacties en kan hierop reageren.
 In de kernel module `led_module.c` wordt het character device genaamd `/dev/leds` gekoppeld aan de leds van je systeem.
-Met als gevolg dat je leds vanuit user space aan kunt sturen door te schrijven naar de 'file' `/dev/leds`
+Met als gevolg dat je leds vanuit user space aan kunt sturen door te schrijven naar de 'file' `/dev/leds`.
+
+**TODO**: uitleg over verschillende soorten devices (character, block, network)
 
 De module [`led_module.c`](https://bitbucket.org/HR_ELEKTRO/csc10/src/master/home/student/CSC10_Development/led_driver/led_module.c) maakt een character device genaamd `/dev/leds` aan.
 Je kunt deze kernel module als volgt compileren en installeren:
@@ -129,28 +131,33 @@ Er zijn nog meer koppelingen mogelijk, zoals lezen (`.read`), maar deze zijn in 
 ## Globale variabelen en structuren
 
 ```C
-#define DEVNAME "MYLEDDEV"
+// virtual address of leds PIO
+static void __iomem *pio_ptr;
 
-static volatile unsigned int *PIO_ptr;
-
+// device number
 static dev_t dev = 0;
-static int dev_major = 0;
 
+// device class structure
 static struct class *my_dev_class = NULL;
 
+// char device structure
 static struct cdev my_dev_cdev;
 
+// initialize file_operations
 static const struct file_operations my_dev_fops = {
 	.open = my_dev_open,
 	.release = my_dev_release,
 	.write = my_dev_write
 };
 
-static const struct of_device_id mijn_module_id[] ={
+// describe which device we want to bind to this kernel module
+// this must match an entry in the device tree
+static const struct of_device_id mijn_module_id[] = {
 	{.compatible = "leds"},
 	{}
 };
 
+// platform driver structure linking handlers to events
 static struct platform_driver mijn_module_driver = {
 	.driver = {
 	 	.name = DEVNAME,
@@ -158,9 +165,20 @@ static struct platform_driver mijn_module_driver = {
 		.of_match_table = of_match_ptr(mijn_module_id),
 	},
 	.probe = init_handler,
+	// See https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/platform_device.h#L236 for an explanation why we use .remove_new in stead of .remove
 	.remove_new = clean_handler
 };
+
+// register this platform driver
+module_platform_driver(mijn_module_driver);
+
+MODULE_LICENSE("GPL");
+MODULE_AUTHOR("Daniël Versluis, Harry Broeders");
+MODULE_DESCRIPTION("Character device driver for LEDR7 downto LEDR0 on DE1-SoC board");
 ```
+**TODO**: Uitleg over platform drivers en de devicetree.
+
+**TODO**: Uitleg over platform bus.
 
 Zie [hier](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/platform_device.h#L236) voor een uitleg waarom `.remove_new` in plaats van `.remove` gebruikt is.
 
@@ -169,25 +187,25 @@ Zie [hier](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/platfor
 ```C
 static int init_handler(struct platform_device *pdev)
 {
-	printk(KERN_INFO DEVNAME ": Create character device\n");
+	pr_info(DEVNAME ": Create character device\n");
 
 	// allocate a range of char device numbers
 	// in this case only one minor number
 	// the major number will be assigned dynamically
 	int err = alloc_chrdev_region(&dev, 0, 1, "leds");
 	if (err < 0) {
-		printk(KERN_ALERT DEVNAME ": ERROR: no major device number available\n");
+		pr_err(DEVNAME ": ERROR: no major device number available\n");
 		return err;
 	}
-	// extract the assigned major device number
-	dev_major = MAJOR(dev);
+	// log the assigned major device number
+	pr_info(DEVNAME ": Major device number is %d\n", MAJOR(dev));
 
 	// create device class
 	// class leds is a reserved class name and can not be used. Therefore we use my_leds
 	my_dev_class = class_create("my_leds");
 
 	if (IS_ERR(my_dev_class)) {
-		printk(KERN_ALERT DEVNAME ": ERROR: class can not be created for device\n");
+		pr_err(DEVNAME ": ERROR: class can not be created for device\n");
 		err = PTR_ERR(my_dev_class);
 		goto cleanup_chrdev_region;
 	}
@@ -199,32 +217,31 @@ static int init_handler(struct platform_device *pdev)
 	my_dev_cdev.owner = THIS_MODULE;
 
 	// create device in /sys/devices/virtual/my_leds/leds
-	err = cdev_add(&my_dev_cdev, MKDEV(dev_major, 0), 1);
+	err = cdev_add(&my_dev_cdev, dev, 1);
 	if (err < 0) {
-		printk(KERN_ALERT DEVNAME ": ERROR: device number can not be added for device\n");
+		pr_err(DEVNAME ": ERROR: device number can not be added for device\n");
 		goto cleanup_class;
 	}
 
 	// create device node /dev/leds
-	struct device *my_dev = device_create(my_dev_class, NULL, MKDEV(dev_major, 0), NULL, "leds");
+	struct device *my_dev = device_create(my_dev_class, NULL, dev, NULL, "leds");
 	if (IS_ERR(my_dev)) {
-		printk(KERN_ALERT DEVNAME ": ERROR: device can not be created for driver\n");
+		pr_err(DEVNAME ": ERROR: device can not be created for driver\n");
 		err = PTR_ERR(my_dev);
 		goto cleanup_cdev;
 	}
 
 	// map the PIO device registers into virtual memory
-	void *mem_ptr = devm_platform_ioremap_resource(pdev, 0);
-	if (IS_ERR(mem_ptr)) {
-		printk(KERN_ALERT DEVNAME ": ERROR: no base address found for PIO device\n");
-		err = PTR_ERR(mem_ptr);
+	pio_ptr = devm_platform_ioremap_resource(pdev, 0);
+	if (IS_ERR(pio_ptr)) {
+		pr_err(DEVNAME ": ERROR: no base address found for PIO device\n");
+		err = PTR_ERR(pio_ptr);
 		goto cleanup_device;
 	}
-	PIO_ptr = mem_ptr;
 	return 0;
 	// cleanup on errors
 cleanup_device:	
-	device_destroy(my_dev_class, MKDEV(dev_major, 0));
+	device_destroy(my_dev_class, dev);
 cleanup_cdev:
 	cdev_del(&my_dev_cdev);
 cleanup_class:
@@ -235,57 +252,239 @@ cleanup_chrdev_region:
 }
 ```
 
+De functie `init_handler` wordt aangeroepen als de kernel module wordt geladen en een device wordt gevonden in de devicetree die overeenkomt met de driver (op basis van het `compatible` veld).
+De functie krijgt een pointer naar de [`struct platform_device`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/platform_device.h#L23) mee die informatie bevat over het device dat gekoppeld is aan deze driver.
+
+In deze functie wordt eerst een range van char device nummers toegewezen met behulp van de functie [`alloc_chrdev_region`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=alloc_chrdev_region#c.alloc_chrdev_region).
+
+Elke device in Linux wordt geïdentificeerd door een uniek apparaatnummer, bestaande uit een major en minor nummer.
+Het major nummer identificeert het type apparaat (device) of de driver die het apparaat beheert, terwijl het minor nummer een specifiek apparaat binnen dat type aanduidt.
+In dit geval wordt er alleen het minor nummer `0` aangevraagd.
+Aan de functie `alloc_chrdev_region` wordt daarom als tweede argument het eerste minornummer (`0`) en als derde argument het aantal minor nummers (`1`) doorgegeven.
+Als eerste argument wordt een pointer naar een variabele van het type [`dev_t`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/types.h#L21) doorgegeven waarin het toegewezen apparaatnummer wordt opgeslagen.
+Het major nummer wordt dynamisch toegewezen door de kernel en kan worden opgehaald met de macro [`MAJOR`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/kdev_t.h#L10).
+Als vierde argument wordt de gewenste naam van het device (apparaat) opgegeven, die zichtbaar is in `/proc/devices`.
+
+Je kunt, nadat de kernel module geinstalleerd is, alle toegewezen apparaatnummers en -namen bekijken in het bestand `/proc/devices` met het commando:
+```bash
+$ sudo insmod led_module.ko
+$ cat /proc/devices
+Character devices:
+  1 mem
+...
+247 leds
+...
+Block devices:
+  1 ramdisk
+...
+```
+
+Vervolgens wordt er een device class aangemaakt met behulp van de functie [`class_create`](https://docs.kernel.org/6.6/core-api/device-classes.html?highlight=class_create#c.class_create).
+Door een device class aan te maken, wordt automatisch een device node in de `/dev` map aangemaakt.
+
+Als argument van de functie `class_create` wordt de gewenstenaam van de class doorgegeven.
+De naam van de class is hier `my_leds` omdat `leds` een gereserveerde naam is en niet gebruikt kan worden.
+
+Je kunt alle device classes bekijken in de map `/sys/class` met het commando:
+```bash
+$ ls -l /sys/class
+total 0
+...
+drwxr-xr-x 2 root root 0 Oct  9  2024 leds/
+...
+drwxr-xr-x 2 root root 0 Nov 23 15:12 my_leds/
+...
+```
+
+De return waarde van de functie `class_create` is een pointer naar de aangemaakte class.
+Deze wordt opgeslagen in de globale variabele `my_dev_class` een pointer naar het type [`struct class`](https://docs.kernel.org/6.6/driver-api/infrastructure.html?highlight=class#c.class).
+In het veld `dev_uevent` van deze struct wordt een pointer naar de functie `my_dev_uevent` opgeslagen.
+Deze functie wordt aangeroepen als een device aan de class wordt toegevoegd.
+Hierdoor kunnen we de permissies van het device node in de map `/dev` aanpassen zodat alle gebruikers (lees- en schrijf-rechten) toegang hebben tot het character device.
+
+Vervolgens wordt de [`struct cdev`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/cdev.h#L14) geïnitialiseerd met behulp van de functie [`cdev_init`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=cdev_init#c.cdev_init) en wordt de koppeling gemaakt tussen het character device en de functies die de verschillende operaties op het device afhandelen (openen, sluiten, schrijven) door de pointer naar de struct `my_dev_fops` door te geven.
+
+Deze struct is van het type [`file_operations`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/fs.h#L1913) en bevat pointers naar de functies die de verschillende operaties op het device afhandelen (openen, sluiten, schrijven).
+De globale variabele `my_dev_fops` is als volgt gedefinieerd:
+
+```C
+// initialize file_operations
+static const struct file_operations my_dev_fops = {
+	.open = my_dev_open,
+	.release = my_dev_release,
+	.write = my_dev_write
+};
+```
+Vervolgens wordt het veld `owner` van de struct `my_dev_cdev` ingesteld op [`THIS_MODULE`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/export.h#L29).
+Dit zorgt ervoor dat de kernel weet welke module verantwoordelijk is voor dit character device.
+`THIS_MODULE` is een macro die verwijst naar het adres van een [`struct module`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/module.h#L402) die informatie bevat van de huidige kernel module.
+
+Vervolgens wordt het character device toegevoegd aan het systeem met behulp van de functie [`cdev_add`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=cdev_add#c.cdev_add).
+Als eerste argument wordt een pointer naar de struct `my_dev_cdev` doorgegeven.
+Als tweede argument wordt het apparaatnummer `dev` doorgegeven.
+Als derde argument wordt het aantal minor nummers (`1`) doorgegeven.
+
+Daarna wordt het character device `/dev/leds` aangemaakt met behulp van de functie [`device_create`](https://docs.kernel.org/6.6/core-api/device-classes.html?highlight=device_create#c.device_create).
+Als eerste argument wordt de pointer naar de device class (`my_dev_class`) doorgegeven.
+Als tweede argument wordt `NULL` doorgegeven omdat er geen parent device is.
+Als derde argument wordt het apparaatnummer `dev` doorgegeven.
+Als vierde argument wordt `NULL` doorgegeven omdat er geen extra data aan het device gekoppeld hoeft te worden.
+Als vijfde argument wordt de naam van het device node (`"leds"`) doorgegeven
+
+In de map `/sys/class/my_leds` is de device node `leds` te vinden die door onze kernel module is aangemaakt:
+
+```bash
+$ ls -l /sys/class/my_leds
+total 0
+lrwxrwxrwx 1 root root 0 Nov 23 23:06 leds -> ../../devices/virtual/my_leds/leds/
+```
+
+Je ziet dat `leds` verwijst naar de map `/sys/devices/virtual/my_leds/leds/` waar meer informatie over het device te vinden is.
+
+```bash
+$ ls -l /sys/devices/virtual/my_leds/leds/
+total 0
+-r--r--r-- 1 root root 4096 Nov 23 23:08 dev
+drwxr-xr-x 2 root root    0 Nov 23 23:08 power/
+lrwxrwxrwx 1 root root    0 Nov 23 23:08 subsystem -> ../../../../class/my_leds/
+-rw-r--r-- 1 root root 4096 Nov 23 23:08 uevent
+```
+
+Het bestand `dev` bevat het apparaatnummer van het device in de vorm `major:minor`.
+```bash
+$ cat /sys/devices/virtual/my_leds/leds/dev
+247:0
+```
+
+Het bestand `uevent` bevat informatie die gebruikt wordt door `udev` om het device node in de map `/dev` aan te maken.
+```bash
+$ cat /sys/devices/virtual/my_leds/leds/uevent
+MAJOR=247
+MINOR=0
+DEVNAME=leds
+DEVMODE=0666
+```	
+
+De link `subsystem` verwijst naar de device class `my_leds`.
+De map `power` bevat informatie over het energiebeheer van het device.
+
+```bash
+$ ls -l /sys/devices/virtual/my_leds/leds/power
+total 0
+-rw-r--r-- 1 root root 4096 Nov 23 23:13 autosuspend_delay_ms
+-rw-r--r-- 1 root root 4096 Nov 23 23:13 control
+-r--r--r-- 1 root root 4096 Nov 23 23:13 runtime_active_time
+-r--r--r-- 1 root root 4096 Nov 23 23:13 runtime_status
+-r--r--r-- 1 root root 4096 Nov 23 23:13 runtime_suspended_time
+```
+Meer uitleg over device power management vind op [[hier](https://docs.kernel.org/6.6/driver-api/pm/devices.html)](https://docs.kernel.org/6.6/driver-api/pm/devices.html).
+
+Tot slot wordt het fysieke adres van de PIO-module gemapt naar een virtueel adres in de kernel space met behulp van de functie [`devm_platform_ioremap_resource`](https://docs.kernel.org/6.6/driver-api/infrastructure.html?highlight=devm_platform_ioremap_resource#c.devm_platform_ioremap_resource).
+Als eerste argument wordt de pointer `pdev` die wijst naar de struct `platform_device` doorgegeven.
+Deze pointer is door de kernel meegegeven aan de functie [`init_handler`](#markdown-header-functie-init_handler) en bevat informatie over het device dat gekoppeld is aan deze driver.
+Als tweede argument wordt `0` doorgegeven om aan te geven dat we het eerste resource (de PIO-module) willen mappen.
+Het geretourneerde virtuele adres wordt opgeslagen in de globale pointer `pio_ptr`.
+Het virtuele adres kan later in de functie [`my_dev_write`](#markdown-header-functie-my_dev_write) gebruikt worden om de leds aan te sturen met behulp van de functie [`writel`](https://docs.kernel.org/6.6/driver-api/device-io.html?highlight=writel#c.writel).
+
+De character device `/dev/leds` is toegankelijk voor alle gebruikers omdat in de functie [`my_dev_uevent`](#markdown-header-functie-my_dev_uevent) de permissies van deze device node zijn aangepast naar `0666` (de octale code 666) (lees- en schrijf-rechten voor alle gebruikers).
+Meer uitleg over file permissies in Linux vind je op [[hier](https://linuxize.com/post/understanding-linux-file-permissions/)](https://linuxize.com/post/understanding-linux-file-permissions/).
+
+Als er een fout optreedt tijdens het aanmaken van het character device, worden de eerder aangemaakte resources weer opgeruimd in de cleanup-sectie aan het einde van de functie.
+Waarschijnlijk is je vast wel eens verteld dat je `goto`-statements moet vermijden in je code, zie eventueel ook het beroemde artikel van Edgar Dijkstra uit 1968: [Go To Statement Considered Harmful](https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf).
+Het `goto`-statment komt hier echter goed van pas om de cleanup-code overzichtelijk te houden.
+Dit is een uitzondering op de regel dat `goto` vermeden moet worden.
+
 ## Functie `clean_handler`
 
 ```C
 static void clean_handler(struct platform_device *pdev)
 {
-	printk(KERN_INFO DEVNAME ": Destroy character device\n");
+	pr_info(DEVNAME ": Destroy character device\n");
 
-	device_destroy(my_dev_class, MKDEV(dev_major, 0));
+	device_destroy(my_dev_class, dev);
 	cdev_del(&my_dev_cdev);
 	class_destroy(my_dev_class);
 	unregister_chrdev_region(dev, 1);
 }
 ```
 
+De functie `clean_handler` wordt aangeroepen als de kernel module wordt verwijderd.
+De functie krijgt een pointer naar de [`struct platform_device`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/platform_device.h#L23) mee die informatie bevat over het device dat gekoppeld is aan deze driver.
+In deze functie wordt het character device `/dev/leds` verwijderd met behulp van de functie [`device_destroy`](https://docs.kernel.org/6.6/core-api/device-classes.html?highlight=device_destroy#c.device_destroy).
+Vervolgens wordt het character device verwijderd uit het systeem met behulp van de functie [`cdev_del`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=cdev_del#c.cdev_del).
+Daarna wordt de device class verwijderd met behulp van de functie [`class_destroy`](https://docs.kernel.org/6.6/core-api/device-classes.html?highlight=class_destroy#c.class_destroy).
+Tot slot wordt het toegewezen apparaatnummer vrijgegeven met behulp van de functie [`unregister_chrdev_region`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=unregister_chrdev_region#c.unregister_chrdev_region).
+
 ## Functie `my_dev_uevent`
 
 ```C
+// callback function called when device is added to class
+// used to set the permissions of the device node to 0666 (read and write for all users)
 static int my_dev_uevent(const struct device *dev, struct kobj_uevent_env *env)
 {
 	int ret = add_uevent_var(env, "DEVMODE=%#o", 0666);
 	if (ret < 0) {
-		printk(KERN_ALERT DEVNAME ": ERROR: add_uevent_var failed\n");
+		pr_err(DEVNAME ": ERROR: add_uevent_var failed\n");
 		return ret;
 	}
 	return 0;
 }
 ```
+Deze functie wordt aangeroepen als een device aan de class wordt toegevoegd.
+Hierdoor kunnen we de permissies van het character device `leds` in de map `/dev` aanpassen zodat alle gebruikers (lees- en schrijf-rechten) toegang hebben tot het character device.
+Dit wordt gedaan door de functie [`add_uevent_var`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/kobject.h#L290) aan te roepen om een extra variabele toe te voegen aan de `uevent` die gebruikt wordt door `udev` om het device node in de map `/dev` aan te maken.
+In dit geval wordt de variabele `DEVMODE` toegevoegd met als waarde `0666` (de octale code 666) (lees- en schrijf-rechten voor alle gebruikers).
+Meer uitleg over file permissies in Linux vind je op [[hier](https://linuxize.com/post/understanding-linux-file-permissions/)](https://linuxize.com/post/understanding-linux-file-permissions/).
+
+De extra variabele in de `uevent` kan worden bekeken in de map `/sys/devices/virtual/my_leds/leds/uevent`:
+```bash
+$ cat /sys/devices/virtual/my_leds/leds/uevent
+MAJOR=247
+MINOR=0
+DEVNAME=leds
+DEVMODE=0666
+```
+
+De rechten van het device node `/dev/leds` kunnen ook bekeken worden met het commando:
+```bash
+$ ls -l /dev/leds
+crw-rw-rw- 1 root root 247, 0 Nov 23 23:03 /dev/leds
+```
+Je ziet dat alle gebruikers lees- en schrijf-rechten hebben (`rw-rw-rw-`).
 
 ## Functie `my_dev_open`
 
 ```C
 static int my_dev_open(struct inode *inode, struct file *file) 
 {
-	printk(KERN_INFO DEVNAME ": Device open\n");
+	pr_info(DEVNAME ": Device open\n");
 	if ((file->f_flags & O_WRONLY) != O_WRONLY) {
-		printk(KERN_ALERT DEVNAME ": ERROR: Device opened not in write only mode\n");
+		pr_err(DEVNAME ": ERROR: Device opened not in write only mode\n");
 		return -EACCES;
 	} 
 	return 0;
 }
 ```
 
+Deze functie wordt aangeroepen als een user space programma het character device opent.
+De functie krijgt twee parameters mee: een pointer naar de inode van het device (zie eventueel [https://man7.org/linux/man-pages/man7/inode.7.html](https://man7.org/linux/man-pages/man7/inode.7.html)) en een pointer naar de [`struct file`](https://docs.kernel.org/6.6/filesystems/vfs.html?highlight=structure#the-file-object) die het geopende bestand representeert.
+Deze struct bevat onder andere de bestandsmodus waarin het device is geopend (lees-, schrijf- of lees/schrijf-modus).
+Deze modus is terug te vinden in het veld [`f_flags`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/fs.h#L1010) van de `struct file`.
+De mogelijke modi zijn gedefinieerd in [`fcntl.h`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/fcntl.h#L10)
+De functie controleert of het device in schrijf-only modus (`O_WRONLY`) is geopend.
+Als dat niet het geval is, wordt er een foutcode [`-EACCES`](https://elixir.bootlin.com/linux/v6.6.22/source/include/uapi/asm-generic/errno-base.h#L17) teruggegeven.
+
 ## Functie `my_dev_release`
 
 ```C
 static int my_dev_release(struct inode *inode, struct file *file)
 {
-	printk(KERN_INFO DEVNAME ": Device close\n");
+	pr_info(DEVNAME ": Device close\n");
 	return 0;
 }
 ```
+Deze functie wordt aangeroepen als een user space programma het character device sluit.
+In dit geval wordt er alleen een kernel message gelogd en wordt er `0` teruggegeven om aan te geven dat het sluiten succesvol is verlopen.
 
 ## Functie `my_dev_write`
 
@@ -294,7 +493,7 @@ static ssize_t my_dev_write(struct file *file, const char __user *buf, size_t co
 {
 	char buffer[128];
 	size_t maxdatalen = sizeof buffer;
-	printk(KERN_INFO DEVNAME ": Device write\n");
+	pr_info(DEVNAME ": Device write\n");
 
 	if (count < maxdatalen) {
 		maxdatalen = count;
@@ -302,22 +501,54 @@ static ssize_t my_dev_write(struct file *file, const char __user *buf, size_t co
 
 	unsigned long ret = copy_from_user(buffer, buf, maxdatalen);
 	if (ret) {
-		printk(KERN_ALERT DEVNAME ": ERROR: copy_from_user failed\n");
+		pr_err(DEVNAME ": ERROR: copy_from_user failed\n");
 		return ret;
 	}
 
 	size_t i;
 	for (i = 0; i < maxdatalen; i++) {
 		int value = (int)buffer[i];
-		printk(KERN_INFO DEVNAME ": Data written 0x%02X\n", value);
-		*PIO_ptr = value;
+		pr_info(DEVNAME ": Data written 0x%02X\n", value);
+		writel(value, pio_ptr);
 	}
 
 	return maxdatalen;
 }
 ```
 
+Deze functie wordt aangeroepen als een user space programma data naar het character device schrijft.
+De functie krijgt vier parameters mee: een pointer naar de [`struct file`](https://docs.kernel.org/6.6/filesystems/vfs.html?highlight=structure#the-file-object) die het geopende bestand representeert, een pointer naar de buffer met de data die geschreven moet worden, de grootte van de data en een pointer naar de huidige offset in het bestand. 
+Omdat we de data die geschreven wordt meteen doorsturen naar de leds, wordt de offset niet gebruikt. 
+
+Daarom moet de data eerst gekopieerd worden naar een buffer in de kernel space.
+Als er meerdere bytes worden geschreven, worden deze één voor één naar de leds gestuurd. 
+Dit zal echter niet zichtbaar zijn omdat de waarde op de leds steeds meteen overschreven wordt door de volgende byte. 
+Maar het laat wel zien hoe je meerdere bytes kunt verwerken en als je een logic analyser aansluit op de leds, kun je de verschillende waarden wel zien.
+
+Eerst wordt de maximale grootte van de data die verwerkt kan worden bepaald door de grootte van de lokale buffer (`buffer`) te vergelijken met de grootte van de data die geschreven moet worden (`count`).
+De grootte van het lokale buffer is hier 128 bytes gekozen zonder specifieke reden.
+
+De data die geschreven moet worden, waar de parameter `const char __user *buf` naar wijst, bevindt zich in de user space.
+Dit wordt aangegeven door het gebruik van het attribuut `__user`.
+Deze data kan niet direct door de kernel gelezen worden omdat user space en kernel space gescheiden zijn.
+
+De data kan van de user space buffer (`buf`) naar de kernel space buffer (`buffer`) gekopieerd worden met behulp van de functie [`copy_from_user`](https://manpages.debian.org/testing/linux-manual-4.11/__copy_from_user.9.en.html).
+
+Vervolgens worden de gekopieerde bytes één voor één verwerkt en naar de leds geschreven met behulp van de functie [`writel`](https://docs.kernel.org/6.6/driver-api/device-io.html?highlight=writel#c.writel).
+
+De functie retourneert het aantal verwerkte bytes (`maxdatalen`).
+Als dit aantal kleiner is dan het aantal bytes dat geschreven moest worden (`count`), dan wordt de functie door de kernel automatisch nogmaals aangeroepen met de rest van de data.
+
 ## Referenties
 
 [1]
 T. Gayet, *Linux Kernel Programming: Developing kernel architecture and device drivers for character, block, USB, and network interfaces.* BPB Publications, 2025.
+
+[2] 
+P. J. Salzman, M. Burian, O. Pomerantz, B. Mottram, and J. Huang, The Linux Kernel Module Programming Guide, 2025. [Online](https://sysprog21.github.io/lkmpg/)
+
+[3] 
+R. Giometti, *Linux Device Drivers Development Cookbook.* Packt Publishing, 2019.
+
+[4]
+J. Corbet, A. Rubini, and G. Kroah-Hartman, *Linux Device Drivers, 3rd Edition.* O'Reilly Media, 2005. [Online](https://lwn.net/Kernel/LDD3/)
