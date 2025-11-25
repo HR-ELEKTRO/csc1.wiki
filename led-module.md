@@ -3,17 +3,19 @@
 Door de opleiding Elektrotechniek van de Hogeschool Rotterdam is een Arch Linux [image](https://bitbucket.org/HR_ELEKTRO/csc10/wiki/Home#markdown-header-linux-image-week-3) ontwikkeld die gebruikt kan worden op een [DE1-SoC bord van Terasic](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836).
 Hoe je deze Linux distributie kunt starten op het DE1-SoC bord vind je [hier](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Opdrachten/Opdrachten_Week_3.pdf#section*.1).
 
-Op deze wiki-pagina wordt uitgelegd hoe je een character device kunt implementeren als een Linux kernel module waardoor je de leds kunt aansturen door naar het bestand `/dev/leds` te schrijven.
+Op deze wiki-pagina wordt uitgelegd hoe je een character device (apparaat) kunt implementeren als een Linux kernel module waardoor je de leds kunt aansturen door naar het bestand `/dev/leds` te schrijven.
 
-Linux deelt programma's op tussen kernel-space en user space. Zie figuur 1.
+Linux deelt het (virtuele) geheugen op in kernel-space en user space. Zie figuur 1.
 
 ![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/user-vs-kernel.png)
 Figuur 1: User space en kernel space [1].
 
-Kernel space is het geheugengebied waar de kernel van het besturingssysteem draait en die heeft volledige toegang tot de hardware en systeembronnen. Het is een beveiligde omgeving die niet direct toegankelijk is voor user space programma's.
+Kernel space is het geheugengebied waar de kernel van het besturingssysteem draait en die heeft volledige toegang tot de hardware en systeembronnen. Het is een beveiligde omgeving die niet direct toegankelijk is voor applicatieprogramma's.
 
-User space programma's draaien niet in de kernel maar maken gebruiken van verschillende interface-lagen die de kernel aanbiedt om indirect met hardware te communiceren.
+User space is het geheugengebied waar de applicatieprogramma's draaien.
+Deze programma's kunnen gebruik maken van verschillende system calls die de kernel aanbiedt om indirect met hardware te communiceren.
 Zo'n user space programma kan wel nog steeds root rechten nodig hebben om bepaalde acties uit te kunnen voeren.
+Verdere informatie over de scheiding tussen user space en kernel space kun je indien gewenst op [wikipedia](https://en.wikipedia.org/wiki/User_space_and_kernel_space) vinden.
 
 De code in de kernel is uit te breiden met kernel modules. 
 Een kernel module draait in kernel space, heeft direct toegang tot de hardware en kan geïnstalleerd worden in de kernel door een superuser (root) met behulp van het [`insmod`](https://man7.org/linux/man-pages/man8/insmod.8.html) commando.
@@ -24,12 +26,39 @@ Om vanuit user space programma's gebruikt te kunnen maken van onze kernel module
 
 Door onze driver een character device aan te laten maken wordt er onder de `/dev` map een virtuele file aangemaakt waar een user space programma of terminal naar kan schrijven en lezen.
 De kernel module ziet deze schrijf- en leesacties en kan hierop reageren.
-In de kernel module `led_module.c` wordt het character device genaamd `/dev/leds` gekoppeld aan de leds van je systeem.
+In de kernel module `led_module.c` wordt het character device `/dev/leds` gekoppeld aan de leds van je systeem.
 Met als gevolg dat je leds vanuit user space aan kunt sturen door te schrijven naar de 'file' `/dev/leds`.
 
-**TODO**: uitleg over verschillende soorten devices (character, block, network)
+In Linux zijn er verschillende soorten devices (apparaten), zoals character devices, block devices en network devices.
+Een character device is een type apparaat dat data byte voor byte verwerkt. Bijvoorbeeld seriële poorten, toetsenborden en muizen zijn character devices.
+Een block device  is een type apparaat dat data in blokken verwerkt. Bijvoorbeeld harde schijven en USB-memorysticks zijn block devices.
+Een network device is een type apparaat dat netwerkcommunicatie mogelijk maakt. Voorbeelden hiervan zijn netwerkkaarten en draadloze adapters.
 
-De module [`led_module.c`](https://bitbucket.org/HR_ELEKTRO/csc10/src/master/home/student/CSC10_Development/led_driver/led_module.c) maakt een character device genaamd `/dev/leds` aan.
+Je kunt alle character en block devices die beschikbaar zijn op een Linux systeem vinden in de map `/dev`. Het volgende commando produceert een lijst met, onder andere, alle beschikbare character en block devices:
+```bash
+$ ls -l /dev
+total 0
+...
+brw-rw---- 1 root disk 179,   0 Oct  9  2024 mmcblk0
+brw-rw---- 1 root disk 179,   1 Oct  9  2024 mmcblk0p1
+brw-rw---- 1 root disk 179,   2 Oct  9  2024 mmcblk0p2
+brw-rw---- 1 root disk 179,   3 Oct  9  2024 mmcblk0p3
+...
+crw-rw-rw- 1 root tty    5,   0 Oct  9  2024 tty
+...
+```
+De eerste kolom van de output geeft het type device aan: een `c` voor character devices en een `b` voor block devices. Daarna volgt de permissies, eigenaar, groep, major en minor nummers datum van aanmaak en de naam van het device.
+Permissies, major en minor nummers worden later op deze wiki-pagina uitgelegd.
+
+Een lijst met beschikbare netwerk devices kun je vinden met het commando:
+```bash
+$ ls -l /sys/class/net
+total 0
+lrwxrwxrwx 1 root root 0 Oct  9  2024 end0 -> '../../devices/platform/sopc@0/ff702000.ethernet/net/end0'/
+...
+```
+
+De module [`led_module.c`](https://bitbucket.org/HR_ELEKTRO/csc10/src/master/home/student/CSC10_Development/led_driver/led_module.c) maakt een character device `/dev/leds` aan.
 Je kunt deze kernel module als volgt compileren en installeren:
 ```bash
 $ cd ~/CSC10_Development/led_driver
@@ -59,7 +88,7 @@ $ dmesg -H | tail -5
 ```
 Omdat je de leds nu aan kunt sturen door simpelweg naar een bestand te schrijven
 (zonder superuser rechten), kun je dit ook vanuit een C-programma doen.
-Het C-programma genaamd [`leds.c`](bitbucket.org/HR_ELEKTRO/csc10/src/master/home/student/CSC10_Development/led_driver/leds.c) dat laat zien hoe je dit kunt doen:
+Het C-programma genaamd [`leds.c`](http://bitbucket.org/HR_ELEKTRO/csc10/src/master/home/student/CSC10_Development/led_driver/leds.c) dat laat zien hoe je dit kunt doen:
 
 ```C
 # include <stdio.h>
@@ -100,6 +129,26 @@ Send 0x04 to the leds
 ...
 ```
 Het C-programma genaamd [`leds_try_read.c`](https://bitbucket.org/HR_ELEKTRO/csc10/src/master/home/student/CSC10_Development/led_driver/leds_try_read.c) probeert te lezen van het character device `/dev/leds`. 
+
+```C
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+	FILE *fp = fopen("/dev/leds", "r");
+	if (fp != NULL) {
+		char buffer;
+		fread(&buffer, sizeof(char), 1, fp);
+		printf("Read character code 0x%02X", (int)buffer);
+	}
+	else {
+		printf("Error: can not open /dev/leds\n");
+		perror("Error message");
+	}
+	return 0;
+}
+```
+
 Dit programma kun je als volgt compileren en uitvoeren:
 ```bash 
 $ gcc leds_try_read.c -o leds_try_read
@@ -121,19 +170,25 @@ Deze functies worden aangeroepen door de kernel wanneer een device wordt gevonde
 de devicetree die overeenkomt met de driver (op basis van het `compatible` veld).
 
 In de functie [`init_handler`](#markdown-header-functie-init_handler) wordt het character device `/dev/leds` aangemaakt en
-wordt het adres van de PIO-module opgeslagen in de globale pointer `PIO_ptr`.
+wordt het adres van de PIO-module opgeslagen in de globale pointer `pio_ptr`.
 In de functie [`clean_handler`](#markdown-header-functie-clean_handler) wordt het character device weer verwijderd.
 
 De functies [`my_dev_open`](#markdown-header-functie-my_dev_open), [`my_dev_release`](#markdown-header-functie-my_dev_release) en [`my_dev_write`](#markdown-header-functie-my_dev_write) worden aangeroepen als een user space programma het character device opent, sluit, of beschrijft.
-Deze koppelingen worden gemaakt in de [struct file_operations](https://elixir.bootlin.com/linux/v6.6/source/include/linux/fs.h#L1852)[`my_dev_fops`](#markdown-header-globale-variabelen-en-structuren).
+Deze koppelingen worden gemaakt in de [struct file_operations](https://elixir.bootlin.com/linux/v6.6/source/include/linux/fs.h#L1852) [`my_dev_fops`](#markdown-header-globale-variabelen).
 Er zijn nog meer koppelingen mogelijk, zoals lezen (`.read`), maar deze zijn in deze character device niet geïmplementeerd.
 
-## Globale variabelen en structuren
+## Globale variabelen
+
+Alle globale variabelen en functies zijn `static` gedefinieerd zodat ze alleen binnen dit bronbestand zichtbaar zijn.
 
 ```C
 // virtual address of leds PIO
 static void __iomem *pio_ptr;
+```
+De globale pointer `pio_ptr` slaat het virtuele adres op van de PIO-module die de leds aanstuurt.
+Deze pointer wordt geïnitialiseerd in de functie [`init_handler`](#markdown-header-functie-init_handler) en gebruikt in de functie [`my_dev_write`](#markdown-header-functie-my_dev_write) om de leds aan te sturen.
 
+```C
 // device number
 static dev_t dev = 0;
 
@@ -142,7 +197,10 @@ static struct class *my_dev_class = NULL;
 
 // char device structure
 static struct cdev my_dev_cdev;
+```
+Deze globale variabelen worden gevuld in de functie [`init_handler`](#markdown-header-functie-init_handler) als het character device aangemaakt wordt en in de functie [`clean_handler`](#markdown-header-functie-clean_handler) gebruikt om het character device weer te verwijderen.
 
+```C
 // initialize file_operations
 static const struct file_operations my_dev_fops = {
 	.open = my_dev_open,
@@ -168,19 +226,50 @@ static struct platform_driver mijn_module_driver = {
 	// See https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/platform_device.h#L236 for an explanation why we use .remove_new in stead of .remove
 	.remove_new = clean_handler
 };
+```
 
+Deze globale variabelen worden gebruikt tijdens het installeren van de kernel module en bij het registreren van de platform driver en het aanmaken van het character device.
+
+Een [platform driver](https://docs.kernel.org/6.6/driver-api/driver-model/platform.html) is bedoeld om hardware te ondersteunen die rechtstreeks is aangesloten op de adresbus van de processor.
+Zoals vaak gebeurt bij embedded systemen, zoals het DE1-SoC bord, waar verschillende hardware componenten (zoals PIO-modules, timers, UARTs, etc.) direct verbonden zijn met de processor zonder tussenkomst van een buscontroller.
+Dit in tegenstelling tot systemen die gebruik maken van een busarchitectuur, zoals PCI of USB, waar apparaten zijn aangesloten op een gedeelde bus en communiceren via gestandaardiseerde protocollen.
+
+Deze platformdrivers zijn specifiek voor een bepaald platform en communiceren rechtstreeks met de hardware via registers en geheugenadressen die zijn gedefinieerd in de device tree van het platform.
+
+De struct `mijn_module_driver` bevat pointers naar functies die worden aangeroepen
+als de driver wordt geladen ([`init_handler`](#markdown-header-functie-init_handler)) en verwijderd ([`clean_handler`](#markdown-header-functie-clean_handler)).
+Deze functies worden aangeroepen door de kernel wanneer een device wordt gevonden in
+de devicetree die overeenkomt met de driver (op basis van het `compatible` veld dat gedefinieerd is in de [struct of_device_id](https://elixir.bootlin.com/linux/v6.6/source/include/linux/mod_devicetable.h#L282) `mijn_module_id`).
+
+Zie [hier](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/platform_device.h#L236) voor de uitleg waarom `.remove_new` in plaats van `.remove` gebruikt is.
+
+```C
 // register this platform driver
 module_platform_driver(mijn_module_driver);
+```
 
+De macro [`module_platform_driver`](https://elixir.bootlin.com/linux/v6.6/source/include/linux/platform_device.h#L302) registreert de platform driver die gespecificeerd is in de globale variabele `mijn_module_driver` bij de Linux-kernel.
+Deze macro genereert de boilerplate code die nodig is om een module te initialiseren en te beëindigen en vervangt dus de `module_init` en `module_exit` macro's. 
+Zie eventueel: [hello-kernel-module.md](https://bitbucket.org/HR_ELEKTRO/csc10/wiki/hello-kernel-module.md).
+
+```C
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Daniël Versluis, Harry Broeders");
 MODULE_DESCRIPTION("Character device driver for LEDR7 downto LEDR0 on DE1-SoC board");
 ```
-**TODO**: Uitleg over platform drivers en de devicetree.
 
-**TODO**: Uitleg over platform bus.
-
-Zie [hier](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/platform_device.h#L236) voor een uitleg waarom `.remove_new` in plaats van `.remove` gebruikt is.
+Deze macro's bevatten metadata over de kernel module, zoals de licentie, auteur en een korte beschrijving.
+De matadata van de module kan worden bekeken met het commando:
+```bash
+$ modinfo led_module.ko
+filename:       /home/student/CSC10_Development/led_driver/led_module.ko
+description:    Character device driver for LEDR7 downto LEDR0 on DE1-SoC board
+author:         Daniël Versluis, Harry Broeders
+license:        GPL
+depends:        
+name:           led_module
+vermagic:       6.6.22-1-lts-CSC10-csc10 SMP mod_unload ARMv7 p2v8 
+``` 
 
 ## Functie `init_handler`
 
@@ -255,14 +344,15 @@ cleanup_chrdev_region:
 De functie `init_handler` wordt aangeroepen als de kernel module wordt geladen en een device wordt gevonden in de devicetree die overeenkomt met de driver (op basis van het `compatible` veld).
 De functie krijgt een pointer naar de [`struct platform_device`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/platform_device.h#L23) mee die informatie bevat over het device dat gekoppeld is aan deze driver.
 
-In deze functie wordt eerst een range van char device nummers toegewezen met behulp van de functie [`alloc_chrdev_region`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=alloc_chrdev_region#c.alloc_chrdev_region).
+In deze functie wordt eerst een range van char device nummers toegewezen aan het devicemet behulp van de functie [`alloc_chrdev_region`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=alloc_chrdev_region#c.alloc_chrdev_region).
 
-Elke device in Linux wordt geïdentificeerd door een uniek apparaatnummer, bestaande uit een major en minor nummer.
+Elk device in Linux wordt geïdentificeerd door een uniek apparaatnummer, bestaande uit een major en minor nummer.
 Het major nummer identificeert het type apparaat (device) of de driver die het apparaat beheert, terwijl het minor nummer een specifiek apparaat binnen dat type aanduidt.
 In dit geval wordt er alleen het minor nummer `0` aangevraagd.
 Aan de functie `alloc_chrdev_region` wordt daarom als tweede argument het eerste minornummer (`0`) en als derde argument het aantal minor nummers (`1`) doorgegeven.
 Als eerste argument wordt een pointer naar een variabele van het type [`dev_t`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/types.h#L21) doorgegeven waarin het toegewezen apparaatnummer wordt opgeslagen.
-Het major nummer wordt dynamisch toegewezen door de kernel en kan worden opgehaald met de macro [`MAJOR`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/kdev_t.h#L10).
+Het major nummer wordt dynamisch toegewezen door de kernel.
+Dit major nummer kan uit het apparaatnummer worden opgehaald met de macro [`MAJOR`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/kdev_t.h#L10).
 Als vierde argument wordt de gewenste naam van het device (apparaat) opgegeven, die zichtbaar is in `/proc/devices`.
 
 Je kunt, nadat de kernel module geinstalleerd is, alle toegewezen apparaatnummers en -namen bekijken in het bestand `/proc/devices` met het commando:
@@ -282,8 +372,8 @@ Block devices:
 Vervolgens wordt er een device class aangemaakt met behulp van de functie [`class_create`](https://docs.kernel.org/6.6/core-api/device-classes.html?highlight=class_create#c.class_create).
 Door een device class aan te maken, wordt automatisch een device node in de `/dev` map aangemaakt.
 
-Als argument van de functie `class_create` wordt de gewenstenaam van de class doorgegeven.
-De naam van de class is hier `my_leds` omdat `leds` een gereserveerde naam is en niet gebruikt kan worden.
+Als argument van de functie `class_create` wordt de gewenste naam van de class doorgegeven.
+De gewenste naam van de class is hier `my_leds` omdat `leds` een al gereserveerde naam is en dus niet gebruikt kan worden.
 
 Je kunt alle device classes bekijken in de map `/sys/class` met het commando:
 ```bash
@@ -302,7 +392,7 @@ In het veld `dev_uevent` van deze struct wordt een pointer naar de functie `my_d
 Deze functie wordt aangeroepen als een device aan de class wordt toegevoegd.
 Hierdoor kunnen we de permissies van het device node in de map `/dev` aanpassen zodat alle gebruikers (lees- en schrijf-rechten) toegang hebben tot het character device.
 
-Vervolgens wordt de [`struct cdev`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/cdev.h#L14) geïnitialiseerd met behulp van de functie [`cdev_init`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=cdev_init#c.cdev_init) en wordt de koppeling gemaakt tussen het character device en de functies die de verschillende operaties op het device afhandelen (openen, sluiten, schrijven) door de pointer naar de struct `my_dev_fops` door te geven.
+Vervolgens wordt de [`struct cdev`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/cdev.h#L14) geïnitialiseerd met behulp van de functie [`cdev_init`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=cdev_init#c.cdev_init) en wordt de koppeling gemaakt tussen het character device en de functies die de verschillende operaties op het device afhandelen (openen, sluiten, schrijven) door het adres van de globale variabel `my_dev_fops` door te geven.
 
 Deze struct is van het type [`file_operations`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/fs.h#L1913) en bevat pointers naar de functies die de verschillende operaties op het device afhandelen (openen, sluiten, schrijven).
 De globale variabele `my_dev_fops` is als volgt gedefinieerd:
@@ -356,7 +446,7 @@ $ cat /sys/devices/virtual/my_leds/leds/dev
 247:0
 ```
 
-Het bestand `uevent` bevat informatie die gebruikt wordt door `udev` om het device node in de map `/dev` aan te maken.
+Het bestand `uevent` bevat informatie die gebruikt wordt door [`udev`](https://man7.org/linux/man-pages/man7/udev.7.html) om de device node in de map `/dev` aan te maken.
 ```bash
 $ cat /sys/devices/virtual/my_leds/leds/uevent
 MAJOR=247
@@ -377,7 +467,7 @@ total 0
 -r--r--r-- 1 root root 4096 Nov 23 23:13 runtime_status
 -r--r--r-- 1 root root 4096 Nov 23 23:13 runtime_suspended_time
 ```
-Meer uitleg over device power management vind op [[hier](https://docs.kernel.org/6.6/driver-api/pm/devices.html)](https://docs.kernel.org/6.6/driver-api/pm/devices.html).
+Meer uitleg over device power management vind op [https://docs.kernel.org/6.6/driver-api/pm/devices.html](https://docs.kernel.org/6.6/driver-api/pm/devices.html).
 
 Tot slot wordt het fysieke adres van de PIO-module gemapt naar een virtueel adres in de kernel space met behulp van de functie [`devm_platform_ioremap_resource`](https://docs.kernel.org/6.6/driver-api/infrastructure.html?highlight=devm_platform_ioremap_resource#c.devm_platform_ioremap_resource).
 Als eerste argument wordt de pointer `pdev` die wijst naar de struct `platform_device` doorgegeven.
@@ -387,12 +477,13 @@ Het geretourneerde virtuele adres wordt opgeslagen in de globale pointer `pio_pt
 Het virtuele adres kan later in de functie [`my_dev_write`](#markdown-header-functie-my_dev_write) gebruikt worden om de leds aan te sturen met behulp van de functie [`writel`](https://docs.kernel.org/6.6/driver-api/device-io.html?highlight=writel#c.writel).
 
 De character device `/dev/leds` is toegankelijk voor alle gebruikers omdat in de functie [`my_dev_uevent`](#markdown-header-functie-my_dev_uevent) de permissies van deze device node zijn aangepast naar `0666` (de octale code 666) (lees- en schrijf-rechten voor alle gebruikers).
-Meer uitleg over file permissies in Linux vind je op [[hier](https://linuxize.com/post/understanding-linux-file-permissions/)](https://linuxize.com/post/understanding-linux-file-permissions/).
+Meer uitleg over file permissies in Linux vind je op [https://linuxize.com/post/understanding-linux-file-permissions/](https://linuxize.com/post/understanding-linux-file-permissions/).
 
 Als er een fout optreedt tijdens het aanmaken van het character device, worden de eerder aangemaakte resources weer opgeruimd in de cleanup-sectie aan het einde van de functie.
 Waarschijnlijk is je vast wel eens verteld dat je `goto`-statements moet vermijden in je code, zie eventueel ook het beroemde artikel van Edgar Dijkstra uit 1968: [Go To Statement Considered Harmful](https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf).
 Het `goto`-statment komt hier echter goed van pas om de cleanup-code overzichtelijk te houden.
 Dit is een uitzondering op de regel dat `goto` vermeden moet worden.
+De resources worden verwijderd in de omgekeerde volgorde van aanmaak om te voorkomen dat er naar niet meer bestaande resources verwezen wordt.
 
 ## Functie `clean_handler`
 
@@ -414,6 +505,7 @@ In deze functie wordt het character device `/dev/leds` verwijderd met behulp van
 Vervolgens wordt het character device verwijderd uit het systeem met behulp van de functie [`cdev_del`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=cdev_del#c.cdev_del).
 Daarna wordt de device class verwijderd met behulp van de functie [`class_destroy`](https://docs.kernel.org/6.6/core-api/device-classes.html?highlight=class_destroy#c.class_destroy).
 Tot slot wordt het toegewezen apparaatnummer vrijgegeven met behulp van de functie [`unregister_chrdev_region`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=unregister_chrdev_region#c.unregister_chrdev_region).
+De resources worden verwijderd in de omgekeerde volgorde van aanmaak om te voorkomen dat er naar niet meer bestaande resources verwezen wordt.
 
 ## Functie `my_dev_uevent`
 
@@ -432,9 +524,9 @@ static int my_dev_uevent(const struct device *dev, struct kobj_uevent_env *env)
 ```
 Deze functie wordt aangeroepen als een device aan de class wordt toegevoegd.
 Hierdoor kunnen we de permissies van het character device `leds` in de map `/dev` aanpassen zodat alle gebruikers (lees- en schrijf-rechten) toegang hebben tot het character device.
-Dit wordt gedaan door de functie [`add_uevent_var`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/kobject.h#L290) aan te roepen om een extra variabele toe te voegen aan de `uevent` die gebruikt wordt door `udev` om het device node in de map `/dev` aan te maken.
+Dit wordt gedaan door de functie [`add_uevent_var`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/kobject.h#L290) aan te roepen om een extra variabele toe te voegen aan de `uevent` (`/sys/devices/virtual/my_leds/leds/uevent`) die gebruikt wordt door [`udev`](https://man7.org/linux/man-pages/man7/udev.7.html) om het device node in de map `/dev` aan te maken.
 In dit geval wordt de variabele `DEVMODE` toegevoegd met als waarde `0666` (de octale code 666) (lees- en schrijf-rechten voor alle gebruikers).
-Meer uitleg over file permissies in Linux vind je op [[hier](https://linuxize.com/post/understanding-linux-file-permissions/)](https://linuxize.com/post/understanding-linux-file-permissions/).
+Meer uitleg over file permissies in Linux vind je op [https://linuxize.com/post/understanding-linux-file-permissions/](https://linuxize.com/post/understanding-linux-file-permissions/).
 
 De extra variabele in de `uevent` kan worden bekeken in de map `/sys/devices/virtual/my_leds/leds/uevent`:
 ```bash
