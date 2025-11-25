@@ -22,6 +22,6 @@ Enkele IP cores die bruikbaar zijn op een DE1-SoC bord zijn:
 - **Video** ([documentatie](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Docs/Video.pdf)): Er zijn een aantal video IP cores beschikbaar. Deze kunnen worden gebruikt voor het genereren van VGA video op het DE1-SoC bord.
 - **Clock** ([documentatie](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Docs/Altera_UP_Clocks.pdf)): Deze core genereert de kloksignalen die nodig zijn voor de werking van bepaalde peripherals op het DE1-SoC bord. Ook deze IP core ga je in [week 4](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Opdrachten/Opdrachten_Week_4.pdf) gebruiken om het kloksignaal voor de audio CODEC te genereren.
 - **RS232 UART** ([documentatie](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Docs/RS232.pdf)): Deze core biedt een UART (Universal Asynchronous Receiver Transmitter) interface voor seriële communicatie via de RS232 poort op het DE1-SoC bord.
-- **ADC** ([documentatie](Docs/ADC.pdf)): Deze core biedt een interface voor de analoog-naar-digitaal converter (ADC) op het DE1-SoC bord.
-- **PS2** ([documentatie](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Docs/PS2.pdf)): Deze core biedt een interface om een (verouderd) PS/2 toetsenbord en/of muis op het DE1-SoC bord aan te sluiten.
+- **ADC** ([documentatie](Docs/ADC_Controller_for_DE_Series_Boards.pdf)): Deze core biedt een interface voor de analoog-naar-digitaal converter (ADC) op het DE1-SoC bord.
+- **PS2** ([documentatie](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Docs/PS2_Controller.pdf)): Deze core biedt een interface om een (verouderd) PS/2 toetsenbord en/of muis op het DE1-SoC bord aan te sluiten.
 
