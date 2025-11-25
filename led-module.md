@@ -76,8 +76,10 @@ $ echo -n -e "\x0F" >/dev/leds
 ```
 De optie `-e` van het `echo`-commando zorgt ervoor dat de escape-sequentie `\x0F` wordt
 geïnterpreteerd en `-n` zorgt ervoor dat er geen nieuwe regelkarakter wordt toegevoegd.
-Vanuit de kernel module worden kernel messages gestuurd om te later zien welke
-operaties uitgevoerd worden. 
+
+De leds LEDR3 t/m LEDR0 zullen nu branden.
+
+Vanuit de kernel module worden kernel messages gestuurd om te later zien welke operaties uitgevoerd worden. 
 Je kunt de laatste 5 kernel messages bekijken met het
 commando [dmesg](https://man7.org/linux/man-pages/man1/dmesg.1.html):
 ```bash
