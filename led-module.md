@@ -280,7 +280,7 @@ static int init_handler(struct platform_device *pdev)
 {
 	pr_info(DEVNAME ": Create character device\n");
 
-	// allocate a range of char device numbers
+	// allocate a range of char device *numbers*
 	// in this case only one minor number
 	// the major number will be assigned dynamically
 	int err = alloc_chrdev_region(&dev, 0, 1, "leds");
@@ -545,6 +545,37 @@ $ ls -l /dev/leds
 crw-rw-rw- 1 root root 247, 0 Nov 23 23:03 /dev/leds
 ```
 Je ziet dat alle gebruikers lees- en schrijf-rechten hebben (`rw-rw-rw-`).
+
+In dit geval hebben we de device node (`/dev/leds`) aangemaakt in de kernel module.
+Maar je kunt ook een device node handmatig aanmaken met het commando [mknod](https://man7.org/linux/man-pages/man1/mknod.1.html):
+
+```bash	
+$ sudo mknod -m 0666 alt_leds c 247 0
+```
+We hebben nu een character device node genaamd `alt_leds` aangemaakt in het huidige directory.
+Met de optie `-m 0666` worden de permissies van de device node ingesteld op lees- en schrijf-rechten voor alle gebruikers.
+Met het argument `c` wordt aangegeven dat het een character device is.
+De volgende twee argumenten (`247` en `0`) zijn respectievelijk het major en minor nummer van het device.
+
+Deze eigenschappen van het device node `alt_leds` kunnen bekeken worden met het commando:
+
+```bash
+$ ls -l alt_leds
+crw-rw-rw- 1 root root 247, 0 Nov 25 19:20 alt_leds
+```
+
+Je kunt de leds nu ook aansturen door naar de lokale device node `alt_leds` te schrijven.
+
+```bash
+$ echo -n -e '\xF0' > alt_leds
+```
+De vier leds LEDR7 t/m LEDR4 zullen nu branden.
+
+De lokale device node `alt_leds` kan weer verwijderd worden met het commando [`rm`](https://man7.org/linux/man-pages/man1/rm.1.html):
+
+```bash
+$ rm alt_leds
+```
 
 ## Functie `my_dev_open`
 
