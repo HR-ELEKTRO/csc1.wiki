@@ -5,6 +5,8 @@ Hoe je deze Linux distributie kunt starten op het DE1-SoC bord vind je [hier](ht
 
 Op deze wiki-pagina wordt uitgelegd hoe je een character device (apparaat) kunt implementeren als een Linux kernel module waardoor je de leds kunt aansturen door naar het bestand `/dev/leds` te schrijven.
 
+[TOC]
+
 Linux deelt het (virtuele) geheugen op in kernel-space en user space. Zie figuur 1.
 
 ![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/user-vs-kernel.png)
