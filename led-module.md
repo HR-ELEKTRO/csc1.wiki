@@ -256,6 +256,82 @@ De macro [`module_platform_driver`](https://elixir.bootlin.com/linux/v6.6/source
 Deze macro genereert de boilerplate code die nodig is om een module te initialiseren en te beëindigen en vervangt dus de `module_init` en `module_exit` macro's. 
 Zie eventueel: [hello-kernel-module.md](https://bitbucket.org/HR_ELEKTRO/csc10/wiki/hello-kernel-module.md).
 
+Je kunt de platform driver terugvinden in het virtuele bestandssysteem onder `/sys/bus/platform/drivers/MYLEDDEV`:
+```bash
+$ ls -l /sys/bus/platform/drivers/MYLEDDEV
+total 0
+--w------- 1 root root 4096 Nov 27 20:36 bind
+lrwxrwxrwx 1 root root    0 Nov 27 20:36 ff200010.gpio -> '../../../../devices/platform/sopc@0/ff200000.bridge/ff200010.gpio'/
+lrwxrwxrwx 1 root root    0 Nov 27 20:36 module -> ../../../../module/led_module/
+--w------- 1 root root 4096 Nov 27 20:36 uevent
+--w------- 1 root root 4096 Nov 27 20:36 unbind
+```
+De link `ff200010.gpio` verwijst naar het device dat is gevonden in de device tree.
+
+```bash
+$ ls -l /sys/devices/platform/sopc@0/ff200000.bridge/ff200010.gpio
+total 0
+lrwxrwxrwx 1 root root    0 Nov 27 20:37 driver -> ../../../../../bus/platform/drivers/MYLEDDEV/
+-rw-r--r-- 1 root root 4096 Nov 27 20:37 driver_override
+-r--r--r-- 1 root root 4096 Nov 27 20:37 modalias
+lrwxrwxrwx 1 root root    0 Nov 27 20:37 of_node -> '../../../../../firmware/devicetree/base/sopc@0/bridge@0xff200000/gpio@0x100000010'/
+drwxr-xr-x 2 root root    0 Nov 27 20:37 power/
+lrwxrwxrwx 1 root root    0 Nov 27 20:37 subsystem -> ../../../../../bus/platform/
+-rw-r--r-- 1 root root 4096 Nov 27 20:37 uevent
+```
+De link `of_node` verwijst naar de node in de device tree die overeenkomt met dit device.
+
+```bash
+$ ls -l /sys/firmware/devicetree/base/sopc@0/bridge@0xff200000/gpio@0x100000010
+total 0
+-r--r--r-- 1 root root  4 Nov 27 20:38 '#gpio-cells'
+-r--r--r-- 1 root root  4 Nov 27 20:38  altr,gpio-bank-width
+-r--r--r-- 1 root root  4 Nov 27 20:38  clocks
+-r--r--r-- 1 root root  5 Nov 27 20:38  compatible
+-r--r--r-- 1 root root  0 Nov 27 20:38  gpio-controller
+-r--r--r-- 1 root root  5 Nov 27 20:38  name
+-r--r--r-- 1 root root 12 Nov 27 20:38  reg
+-r--r--r-- 1 root root  4 Nov 27 20:38  resetvalue
+```
+
+De inhoud van de virtuele file `compatible` in deze map komt uiteraard overeen met de in `mijn_module_id` gedefinieerde waarde.
+
+```bash
+$ cat /sys/firmware/devicetree/base/sopc@0/bridge@0xff200000/gpio@0x100000010/compatible
+leds
+```
+De link `module` in `/sys/bus/platform/drivers/MYLEDDEV` verwijst naar de kernel module die deze driver implementeert.
+
+```bash
+$ ls -l /sys/module/led_module
+total 0
+-r--r--r-- 1 root root 4096 Nov 27 22:10 coresize
+drwxr-xr-x 2 root root    0 Nov 27 22:10 drivers/
+drwxr-xr-x 2 root root    0 Nov 27 22:10 holders/
+-r--r--r-- 1 root root 4096 Nov 27 22:10 initsize
+-r--r--r-- 1 root root 4096 Nov 27 22:10 initstate
+drwxr-xr-x 2 root root    0 Nov 27 22:10 notes/
+-r--r--r-- 1 root root 4096 Nov 27 22:10 refcnt
+drwxr-xr-x 2 root root    0 Nov 27 22:10 sections/
+-r--r--r-- 1 root root 4096 Nov 27 22:10 taint
+--w------- 1 root root 4096 Nov 27 22:10 uevent
+```
+
+De inhoud van de virtuele file `coresize` in deze map geeft de grootte van de kernel module aan (in bytes).
+
+```bash
+$ cat /sys/module/led_module/coresize
+12288
+```
+
+Deze informatie had je ook kunnen vinden met het commando `cat` [`/proc/modules`](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/4/html/reference_guide/s2-proc-modules.html):
+
+```bash
+$ cat /proc/modules
+led_module 12288 0 - Live 0x00000000 (O)
+...
+```
+
 ```C
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Daniël Versluis, Harry Broeders");
@@ -282,9 +358,10 @@ static int init_handler(struct platform_device *pdev)
 {
 	pr_info(DEVNAME ": Create character device\n");
 
-	// allocate a range of char device *numbers*
+	// allocate a range of char device numbers
 	// in this case only one minor number
 	// the major number will be assigned dynamically
+	// and can be found in /proc/devices
 	int err = alloc_chrdev_region(&dev, 0, 1, "leds");
 	if (err < 0) {
 		pr_err(DEVNAME ": ERROR: no major device number available\n");
@@ -309,7 +386,7 @@ static int init_handler(struct platform_device *pdev)
 	cdev_init(&my_dev_cdev, &my_dev_fops);
 	my_dev_cdev.owner = THIS_MODULE;
 
-	// create device in /sys/devices/virtual/my_leds/leds
+	// register device in the kernel 
 	err = cdev_add(&my_dev_cdev, dev, 1);
 	if (err < 0) {
 		pr_err(DEVNAME ": ERROR: device number can not be added for device\n");
