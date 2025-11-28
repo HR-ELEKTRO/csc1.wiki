@@ -179,7 +179,7 @@ In de functie [`clean_handler`](#markdown-header-functie-clean_handler) wordt he
 
 De functies [`my_dev_open`](#markdown-header-functie-my_dev_open), [`my_dev_release`](#markdown-header-functie-my_dev_release) en [`my_dev_write`](#markdown-header-functie-my_dev_write) worden aangeroepen als een user space programma het character device opent, sluit, of beschrijft.
 Deze koppelingen worden gemaakt in de [struct file_operations](https://elixir.bootlin.com/linux/v6.6/source/include/linux/fs.h#L1852) [`my_dev_fops`](#markdown-header-globale-variabelen).
-Er zijn nog meer koppelingen mogelijk, zoals lezen (`.read`), maar deze zijn in deze character device niet geïmplementeerd.
+Er zijn nog meer koppelingen mogelijk, zoals lezen (`.read`), maar deze zijn in dit character device niet geïmplementeerd.
 
 ## Globale variabelen
 
@@ -238,7 +238,7 @@ Een [platform driver](https://docs.kernel.org/6.6/driver-api/driver-model/platfo
 Zoals vaak gebeurt bij embedded systemen, zoals het DE1-SoC bord, waar verschillende hardware componenten (zoals PIO-modules, timers, UARTs, etc.) direct verbonden zijn met de processor zonder tussenkomst van een buscontroller.
 Dit in tegenstelling tot systemen die gebruik maken van een busarchitectuur, zoals PCI of USB, waar apparaten zijn aangesloten op een gedeelde bus en communiceren via gestandaardiseerde protocollen.
 
-Deze platformdrivers zijn specifiek voor een bepaald platform en communiceren rechtstreeks met de hardware via registers en geheugenadressen die zijn gedefinieerd in de device tree van het platform.
+Deze platformdrivers zijn specifiek voor een bepaald platform en communiceren rechtstreeks met de hardware via registers en geheugenadressen die zijn gedefinieerd in de devicetree van het platform.
 
 De struct `mijn_module_driver` bevat pointers naar functies die worden aangeroepen
 als de driver wordt geladen ([`init_handler`](#markdown-header-functie-init_handler)) en verwijderd ([`clean_handler`](#markdown-header-functie-clean_handler)).
@@ -266,7 +266,7 @@ lrwxrwxrwx 1 root root    0 Nov 27 20:36 module -> ../../../../module/led_module
 --w------- 1 root root 4096 Nov 27 20:36 uevent
 --w------- 1 root root 4096 Nov 27 20:36 unbind
 ```
-De link `ff200010.gpio` verwijst naar het device dat is gevonden in de device tree.
+De link `ff200010.gpio` verwijst naar het device dat is gevonden in de devicetree.
 
 ```bash
 $ ls -l /sys/devices/platform/sopc@0/ff200000.bridge/ff200010.gpio
@@ -279,7 +279,7 @@ drwxr-xr-x 2 root root    0 Nov 27 20:37 power/
 lrwxrwxrwx 1 root root    0 Nov 27 20:37 subsystem -> ../../../../../bus/platform/
 -rw-r--r-- 1 root root 4096 Nov 27 20:37 uevent
 ```
-De link `of_node` verwijst naar de node in de device tree die overeenkomt met dit device.
+De link `of_node` verwijst naar de node in de devicetree die overeenkomt met dit device.
 
 ```bash
 $ ls -l /sys/firmware/devicetree/base/sopc@0/bridge@0xff200000/gpio@0x100000010
@@ -425,7 +425,7 @@ cleanup_chrdev_region:
 De functie `init_handler` wordt aangeroepen als de kernel module wordt geladen en een device wordt gevonden in de devicetree die overeenkomt met de driver (op basis van het `compatible` veld).
 De functie krijgt een pointer naar de [`struct platform_device`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/platform_device.h#L23) mee die informatie bevat over het device dat gekoppeld is aan deze driver.
 
-In deze functie wordt eerst een range van char device nummers toegewezen aan het devicemet behulp van de functie [`alloc_chrdev_region`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=alloc_chrdev_region#c.alloc_chrdev_region).
+In deze functie wordt eerst een range van char device nummers toegewezen aan het device met behulp van de functie [`alloc_chrdev_region`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=alloc_chrdev_region#c.alloc_chrdev_region).
 
 Elk device in Linux wordt geïdentificeerd door een uniek apparaatnummer, bestaande uit een major en minor nummer.
 Het major nummer identificeert het type apparaat (device) of de driver die het apparaat beheert, terwijl het minor nummer een specifiek apparaat binnen dat type aanduidt.
@@ -471,7 +471,7 @@ De return waarde van de functie `class_create` is een pointer naar de aangemaakt
 Deze wordt opgeslagen in de globale variabele `my_dev_class` een pointer naar het type [`struct class`](https://docs.kernel.org/6.6/driver-api/infrastructure.html?highlight=class#c.class).
 In het veld `dev_uevent` van deze struct wordt een pointer naar de functie `my_dev_uevent` opgeslagen.
 Deze functie wordt aangeroepen als een device aan de class wordt toegevoegd.
-Hierdoor kunnen we de permissies van het device node in de map `/dev` aanpassen zodat alle gebruikers (lees- en schrijf-rechten) toegang hebben tot het character device.
+Hierdoor kunnen we de permissies van de device node in de map `/dev` aanpassen zodat alle gebruikers (lees- en schrijf-rechten) toegang hebben tot het character device.
 
 Vervolgens wordt de [`struct cdev`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/cdev.h#L14) geïnitialiseerd met behulp van de functie [`cdev_init`](https://docs.kernel.org/6.6/core-api/kernel-api.html?highlight=cdev_init#c.cdev_init) en wordt de koppeling gemaakt tussen het character device en de functies die de verschillende operaties op het device afhandelen (openen, sluiten, schrijven) door het adres van de globale variabel `my_dev_fops` door te geven.
 
@@ -557,7 +557,7 @@ Als tweede argument wordt `0` doorgegeven om aan te geven dat we het eerste reso
 Het geretourneerde virtuele adres wordt opgeslagen in de globale pointer `pio_ptr`.
 Het virtuele adres kan later in de functie [`my_dev_write`](#markdown-header-functie-my_dev_write) gebruikt worden om de leds aan te sturen met behulp van de functie [`writel`](https://docs.kernel.org/6.6/driver-api/device-io.html?highlight=writel#c.writel).
 
-De character device `/dev/leds` is toegankelijk voor alle gebruikers omdat in de functie [`my_dev_uevent`](#markdown-header-functie-my_dev_uevent) de permissies van deze device node zijn aangepast naar `0666` (de octale code 666) (lees- en schrijf-rechten voor alle gebruikers).
+Het character device `/dev/leds` is toegankelijk voor alle gebruikers omdat in de functie [`my_dev_uevent`](#markdown-header-functie-my_dev_uevent) de permissies van deze device node zijn aangepast naar `0666` (de octale code 666) (lees- en schrijf-rechten voor alle gebruikers).
 Meer uitleg over file permissies in Linux vind je op [https://linuxize.com/post/understanding-linux-file-permissions/](https://linuxize.com/post/understanding-linux-file-permissions/).
 
 Als er een fout optreedt tijdens het aanmaken van het character device, worden de eerder aangemaakte resources weer opgeruimd in de cleanup-sectie aan het einde van de functie.
@@ -605,7 +605,7 @@ static int my_dev_uevent(const struct device *dev, struct kobj_uevent_env *env)
 ```
 Deze functie wordt aangeroepen als een device aan de class wordt toegevoegd.
 Hierdoor kunnen we de permissies van het character device `leds` in de map `/dev` aanpassen zodat alle gebruikers (lees- en schrijf-rechten) toegang hebben tot het character device.
-Dit wordt gedaan door de functie [`add_uevent_var`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/kobject.h#L290) aan te roepen om een extra variabele toe te voegen aan de `uevent` (`/sys/devices/virtual/my_leds/leds/uevent`) die gebruikt wordt door [`udev`](https://man7.org/linux/man-pages/man7/udev.7.html) om het device node in de map `/dev` aan te maken.
+Dit wordt gedaan door de functie [`add_uevent_var`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/kobject.h#L290) aan te roepen om een extra variabele toe te voegen aan de `uevent` (`/sys/devices/virtual/my_leds/leds/uevent`) die gebruikt wordt door [`udev`](https://man7.org/linux/man-pages/man7/udev.7.html) om de device node in de map `/dev` aan te maken.
 In dit geval wordt de variabele `DEVMODE` toegevoegd met als waarde `0666` (de octale code 666) (lees- en schrijf-rechten voor alle gebruikers).
 Meer uitleg over file permissies in Linux vind je op [https://linuxize.com/post/understanding-linux-file-permissions/](https://linuxize.com/post/understanding-linux-file-permissions/).
 
@@ -618,7 +618,7 @@ DEVNAME=leds
 DEVMODE=0666
 ```
 
-De rechten van het device node `/dev/leds` kunnen ook bekeken worden met het commando:
+De rechten van de device node `/dev/leds` kunnen ook bekeken worden met het commando:
 ```bash
 $ ls -l /dev/leds
 crw-rw-rw- 1 root root 247, 0 Nov 23 23:03 /dev/leds
@@ -636,7 +636,7 @@ Met de optie `-m 0666` worden de permissies van de device node ingesteld op lees
 Met het argument `c` wordt aangegeven dat het een character device is.
 De volgende twee argumenten (`247` en `0`) zijn respectievelijk het major en minor nummer van het device.
 
-Deze eigenschappen van het device node `alt_leds` kunnen bekeken worden met het commando:
+Deze eigenschappen van de device node `alt_leds` kunnen bekeken worden met het commando:
 
 ```bash
 $ ls -l alt_leds
