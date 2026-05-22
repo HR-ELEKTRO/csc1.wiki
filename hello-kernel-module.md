@@ -16,7 +16,7 @@ Voor het laden en verwijderen van kernel modules zijn root rechten vereist.
 Kernel modules bieden een manier om de functionaliteit van de Linux-kernel uit te breiden zonder de noodzaak om de kernel zelf opnieuw te compileren. 
 Dit maakt het gemakkelijker om nieuwe hardware-ondersteuning toe te voegen of bestaande functionaliteit te wijzigen zonder de stabiliteit van het systeem in gevaar te brengen.
 
-Hieronder is de C-code van een eenvoudig voorbeeld van een "Hello Goodbye" kernel module gegeven ([hello_kernel_module.c](https://bitbucket.org/HR_ELEKTRO/csc10/src/master/progs/hello_kernel_module/hello_kernel_module.c)):
+Hieronder is de C-code van een eenvoudig voorbeeld van een "Hello Goodbye" kernel module gegeven ([hello_kernel_module.c](https://github.com/HR-ELEKTRO/csc1/tree/master/progs/hello_kernel_module/hello_kernel_module.c)):
 ```C
 #include <linux/init.h>
 #include <linux/module.h>
@@ -50,7 +50,7 @@ De compiler kan hierdoor optimalisaties toepassen, zoals het vrijgeven van geheu
 
 Met behulp van de macro's [`MODULE_LICENSE`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/module.h#L187), [`MODULE_AUTHOR`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/module.h#L233) en [`MODULE_DESCRIPTION`](https://elixir.bootlin.com/linux/v6.6.22/source/include/linux/module.h#L238) wordt metadata over de module opgegeven, zoals de licentie, de auteur en een korte beschrijving van de module.
 
-Deze code kan worden gecompileerd tot een kernel module met behulp van de volgende [`Makefile`](https://bitbucket.org/HR_ELEKTRO/csc10/src/master/progs/hello_kernel_module/Makefile):
+Deze code kan worden gecompileerd tot een kernel module met behulp van de volgende [`Makefile`](https://github.com/HR-ELEKTRO/csc1/tree/master/progs/hello_kernel_module/Makefile):
 ```Makefile
 obj-m += hello_kernel_module.o
 
@@ -129,7 +129,7 @@ $ dmesg -H | tail -1
 Je ziet nu het bericht dat door de functie `hello_exit()` uit onze kernel module is gegenereerd bij het verwijderen van de module door het aanroepen van `pr_info()`.
 
 Een kernel module die ons netjes groet bij het laden en verwijderen is natuurlijk leuk, maar laat niet zien dat de module daadwerkelijk iets doet wat niet mogelijk is vanuit user space zonder root rechten.
-Om dit te demonstreren wordt in de onderstaande [`led_kernel_module.c`](https://bitbucket.org/HR_ELEKTRO/csc10/src/master/progs/led_kernel_module/led_kernel_module.c) een led aangezet als de module wordt geladen en uitgezet als de module wordt verwijderd.
+Om dit te demonstreren wordt in de onderstaande [`led_kernel_module.c`](https://github.com/HR-ELEKTRO/csc1/tree/master/progsled_kernel_module/led_kernel_module.c) een led aangezet als de module wordt geladen en uitgezet als de module wordt verwijderd.
 We gaan er hierbij vanuit dat de led aan te sturen is via bit 0 van het 32-bit geheugenadres `0xFF200010`.
 
 ```C

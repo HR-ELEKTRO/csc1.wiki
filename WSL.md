@@ -1,8 +1,8 @@
 [TOC]
 
-# Software benodigd voor CSC10
+# Software benodigd voor CSC1
 
-CSC10 maakt gebruik van de HPW01 software, en nog een aantal kleine programmatjes. Er is een WSL-image opgezet om alle software via WSL te draaien. De Quartusomgeving lijkt sneller te werken onder Linux dan Windows.
+CSC1 maakt gebruik van de HPW1 software, en nog een aantal kleine programmatjes. Er is een WSL-image opgezet om alle software via WSL te draaien. De Quartusomgeving lijkt sneller te werken onder Linux dan Windows.
 
 De stappen gaan ervan uit dat jouw Windows systeem [up-to-date is met de laatste windows-update versies](https://support.microsoft.com/en-us/windows/get-the-latest-windows-update-7d20e88c-0568-483a-37bc-c3885390d212) en [virtualisatie aan heeft staan](https://thegeekpage.com/how-to-check-if-virtualization-is-enabled-in-windows-10/).
 
@@ -11,12 +11,12 @@ Mocht je al eens WSL hebben gebruikt, of recentlijk docker, dan kun je meteen de
 
 ## Open een CMD venster met administratierechten:
 
-![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/cmd_admin.png)
+![](Figs/cmd_admin.png)
 
 ## Voer het volgende commando uit:
 `wsl --install --no-distribution`
 
-![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/wsl_install_cmd.png)
+![](Figs/wsl_install_cmd.png)
 
 Als er om administratie rechten wordt gevraagd kun je deze accepteren.
 `Start de computer nu opnieuw op.`
@@ -35,11 +35,11 @@ om de csc10 image te installeren. Eventueel kun je het ook als standaard instell
 wsl.exe --set-default CSC10
 ```
 <!-- 
-![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/csc_map.png) -->
+![](Figs/csc_map.png) -->
 
 Je kunt controleren of het is gelukt door via het start menu "WSL" uit te voeren. Het wachtwoord van de gebruiker is "csc". 
 
-![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/wsl_csc.png)
+![](Figs/wsl_csc.png)
 
 In de gebruikersmap staat een bestandje LEESMIJ met de commando's die je nodig hebt voor CSC10. Dit kun je openen met
 
@@ -51,7 +51,7 @@ In de Windows CSC map kun je het csc10_image.tar.gz bestand verwijderen om metee
 ## USB drivers
 Mocht je de DE1-SoC nog niet gebruikt hebben op de betreffende PC, dan zul je even de drivers moeten installeren. Pak usb-blast-ii.zip uit naar een folder. Rechterklik op usbblasterii.inf en kies voor "installeren"
 
-![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/install_driver.png)
+![](Figs/install_driver.png)
 
 ## USB koppeling met WSL
 
@@ -70,15 +70,15 @@ $ quartus_pgm -l
 
 4. De USB identifier zal nu veranderen en als het klopt zie je in WSL USB GUI nu een ander Altera USB device veschijnen. Als dit niet gebeurt kan het helpen het Altera bordje even uit en aan te zetten. Selecteer nu de nieuwe Blaster in de WSL USB GUI en voeg ook deze toe met auto-attach. Zie onderstaand figuur.
 
-![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/wsl_usb.png)
+![](Figs/wsl_usb.png)
 
 5. Voer nogmaals het commando van stap 3 uit. Je zou onderstaand resultaat moeten zien. Nu beide apparaten in de "Auto Attach Profiles" staan hoef je voortaan alleen de WSL USB GUI te starten en de rest gebeurd automatisch.
 
-![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/wsl_usb_quartus.png)
+![](Figs/wsl_usb_quartus.png)
 
 Onderstaande video toont wat er nu zou moeten gebeuren wanneer je het bordje uit en aan zet:
 
-![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/wsl_usb_video.gif)
+![](Figs/wsl_usb_video.gif)
 
 Mocht je Altera met ID 6010 niet tegenkomen onder linux dan kun je het beste even VersD taggen om te kijken wat er mis gaat.
 

@@ -1,15 +1,13 @@
-# LED Driver als character device
+wiki# LED Driver als character device
 
-Door de opleiding Elektrotechniek van de Hogeschool Rotterdam is een Arch Linux [image](https://bitbucket.org/HR_ELEKTRO/csc10/wiki/Home#markdown-header-linux-image-week-3) ontwikkeld die gebruikt kan worden op een [DE1-SoC bord van Terasic](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836).
-Hoe je deze Linux distributie kunt starten op het DE1-SoC bord vind je [hier](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Opdrachten/Opdrachten_Week_3.pdf#section*.1).
+Door de opleiding Elektrotechniek van de Hogeschool Rotterdam is een Arch Linux [image](Home#markdown-header-linux-image-week-3) ontwikkeld die gebruikt kan worden op een [DE1-SoC bord van Terasic](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836).
+Hoe je deze Linux distributie kunt starten op het DE1-SoC bord vind je [hier](Opdrachten/Opdrachten_Week_3.pdf#section*.1).
 
 Op deze wiki-pagina wordt uitgelegd hoe je een character device (apparaat) kunt implementeren als een Linux kernel module waardoor je de leds kunt aansturen door naar het bestand `/dev/leds` te schrijven.
 
-[TOC]
-
 Linux deelt het (virtuele) geheugen op in kernel-space en user space. Zie figuur 1.
 
-![](https://bytebucket.org/HR_ELEKTRO/csc10/wiki/Figs/user-vs-kernel.png)
+![](Figs/user-vs-kernel.png)
 Figuur 1: User space en kernel space [1].
 
 Kernel space is het geheugengebied waar de kernel van het besturingssysteem draait en die heeft volledige toegang tot de hardware en systeembronnen. Het is een beveiligde omgeving die niet direct toegankelijk is voor applicatieprogramma's.
@@ -22,7 +20,7 @@ Verdere informatie over de scheiding tussen user space en kernel space kun je in
 De code in de kernel is uit te breiden met kernel modules. 
 Een kernel module draait in kernel space, heeft direct toegang tot de hardware en kan geïnstalleerd worden in de kernel door een superuser (root) met behulp van het [`insmod`](https://man7.org/linux/man-pages/man8/insmod.8.html) commando.
 Met het [`rmmod`](https://man7.org/linux/man-pages/man8/rmmod.8.html) commando kan een kernel module weer uit de kernel verwijderd worden.
-Extra uitleg over kernel modules met een eenvoudig voorbeeld vind je op de wiki-pagina [hello kernel module](https://bitbucket.org/HR_ELEKTRO/csc10/wiki/hello-kernel-module.md).
+Extra uitleg over kernel modules met een eenvoudig voorbeeld vind je op de wiki-pagina [hello kernel module](hello-kernel-module).
 
 Om vanuit user space programma's gebruikt te kunnen maken van onze kernel module zonder superuser rechten, kunnen we onze module een character device aan laten maken.
 
@@ -60,7 +58,7 @@ lrwxrwxrwx 1 root root 0 Oct  9  2024 end0 -> '../../devices/platform/sopc@0/ff7
 ...
 ```
 
-De module [`led_module.c`](https://bitbucket.org/HR_ELEKTRO/csc10/src/master/home/student/CSC10_Development/led_driver/led_module.c) maakt een character device `/dev/leds` aan.
+De module [`led_module.c`](https://github.com/HR-ELEKTRO/csc1/tree/master/home/student/CSC10_Development/led_driver/led_module.c) maakt een character device `/dev/leds` aan.
 Je kunt deze kernel module als volgt compileren en installeren:
 ```bash
 $ cd ~/CSC10_Development/led_driver
@@ -92,7 +90,7 @@ $ dmesg -H | tail -5
 ```
 Omdat je de leds nu aan kunt sturen door simpelweg naar een bestand te schrijven
 (zonder superuser rechten), kun je dit ook vanuit een C-programma doen.
-Het C-programma genaamd [`leds.c`](http://bitbucket.org/HR_ELEKTRO/csc10/src/master/home/student/CSC10_Development/led_driver/leds.c) dat laat zien hoe je dit kunt doen:
+Het C-programma genaamd [`leds.c`](https://github.com/HR-ELEKTRO/csc1/tree/master/home/student/CSC10_Development/led_driver/leds.c) dat laat zien hoe je dit kunt doen:
 
 ```C
 # include <stdio.h>
@@ -132,7 +130,7 @@ Send 0x03 to the leds
 Send 0x04 to the leds
 ...
 ```
-Het C-programma genaamd [`leds_try_read.c`](https://bitbucket.org/HR_ELEKTRO/csc10/src/master/home/student/CSC10_Development/led_driver/leds_try_read.c) probeert te lezen van het character device `/dev/leds`. 
+Het C-programma genaamd [`leds_try_read.c`](https://github.com/HR-ELEKTRO/csc1/tree/master/home/student/CSC10_Development/led_driver/leds_try_read.c) probeert te lezen van het character device `/dev/leds`. 
 
 ```C
 #include <stdio.h>
@@ -162,7 +160,7 @@ Error message: Permission denied
 ```
 Je ziet dat het character device `/dev/leds` niet geopend kan worden om te lezen (`"r"`).
 
-Hieronder wordt de code in [`led_module.c`](https://bitbucket.org/HR_ELEKTRO/csc10/src/master/home/student/CSC10_Development/led_driver/led_module.c) eerst globaal en daarna stap voor stap toegelicht.
+Hieronder wordt de code in [`led_module.c`](https://github.com/HR-ELEKTRO/csc1/tree/master/home/student/CSC10_Development/led_driver/led_module.c) eerst globaal en daarna stap voor stap toegelicht.
 
 ## Globale uitleg van de code in led_module.c
 
@@ -254,7 +252,7 @@ module_platform_driver(mijn_module_driver);
 
 De macro [`module_platform_driver`](https://elixir.bootlin.com/linux/v6.6/source/include/linux/platform_device.h#L302) registreert de platform driver die gespecificeerd is in de globale variabele `mijn_module_driver` bij de Linux-kernel.
 Deze macro genereert de boilerplate code die nodig is om een module te initialiseren en te beëindigen en vervangt dus de `module_init` en `module_exit` macro's. 
-Zie eventueel: [hello-kernel-module.md](https://bitbucket.org/HR_ELEKTRO/csc10/wiki/hello-kernel-module.md).
+Zie eventueel: [hello-kernel-module](hello-kernel-module).
 
 Je kunt de platform driver terugvinden in het virtuele bestandssysteem onder `/sys/bus/platform/drivers/MYLEDDEV`:
 ```bash
