@@ -57,7 +57,7 @@ De onderstaande installatiebestanden kun je vinden in het CSC1 Team in het mapje
 
 ### WSL
 
-Zie, als je in plaats van met de zelfgeïnstalleerd software liever met WSL werkt, de [installatiehandleiding voor WSL](WSL.md).
+Zie, als je in plaats van met de zelfgeïnstalleerd software liever met WSL werkt, de [installatiehandleiding voor WSL](WSL).
 
 ## Linux Image Week 3
 
@@ -87,7 +87,7 @@ We maken bij CSC1 gebruik van de [DE1-SoC van Terasic](https://www.terasic.com.t
 ## Extra informatie
 
 - [Intel® FPGA technology tutorials](https://software.intel.com/content/www/us/en/develop/topics/fpga-academic/learn/tutorials.html).
-- [Overzicht van de IP cores uit het Intel University Program die bruikbaar zijn voor de DE1-SoC](academic-materials-ip-cores.md).
-- [Kernel module in Linux schrijven voor de DE1-SoC](hello-kernel-module.md).
-- [Led driver als character device in Linux voor de DE1-SoC](led-module.md).
+- [Overzicht van de IP cores uit het Intel University Program die bruikbaar zijn voor de DE1-SoC](academic-materials-ip-cores).
+- [Kernel module in Linux schrijven voor de DE1-SoC](hello-kernel-module).
+- [Led driver als character device in Linux voor de DE1-SoC](led-module).
 - ...
