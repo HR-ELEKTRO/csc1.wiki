@@ -14,8 +14,8 @@ De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeter
 
 ## Cursushandleiding
 
-- [Cursushandleiding_CSC1.pdf](Cursushandleiding/Cursushandleiding_CSC1.pdf) om dubbelzijdig af te drukken.
-- [Cursushandleiding_CSC1_ebook.pdf](Cursushandleiding/Cursushandleiding_CSC1_ebook.pdf) om online te bekijken.
+- [Cursushandleiding_CSC10.pdf](Cursushandleiding/Cursushandleiding_CSC10.pdf) om dubbelzijdig af te drukken.
+- [Cursushandleiding_CSC10_ebook.pdf](Cursushandleiding/Cursushandleiding_CSC10_ebook.pdf) om online te bekijken.
 
 ## Voor je begint: pas je browserinstellingen aan!
 
