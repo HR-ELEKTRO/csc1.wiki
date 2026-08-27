@@ -19,13 +19,7 @@ De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeter
 
 ## Voor je begint: pas je browserinstellingen aan!
 
-In de pdf-bestanden die je op deze wiki vindt, wordt veel gebruik gemaakt van links naar specifieke locaties in andere pdf-bestanden. Om dit te laten werken is het nodig om je browserinstellingen aan te passen.
-
-- Microsoft Edge: Installeer deze extensie: [https://microsoftedge.microsoft.com/addons/detail/pdf-reader/nhppiemcomgngbgdeffdgkhnkjlgpcdi](https://microsoftedge.microsoft.com/addons/detail/pdf-reader/nhppiemcomgngbgdeffdgkhnkjlgpcdi).
-
-- Google Chrome: Installeer deze extensie: [https://chrome.google.com/webstore/detail/pdf-reader/ieepebpjnkhaiioojkepfniodjmjjihl](https://chrome.google.com/webstore/detail/pdf-reader/ieepebpjnkhaiioojkepfniodjmjjihl).
-
-- Firefox: Type `about:config` in de adresbalk, zoek naar `browser.download.open_pdf_attachments_inline` en zet deze optie op `true`.
+In de pdf-bestanden die je op deze wiki vindt, wordt veel gebruik gemaakt van links naar specifieke locaties in andere pdf-bestanden. Om deze documenten te bekijken in de browser (in plaats van ze te downloaden) is het nodig om je browserinstellingen aan te passen, zie [https://hrelektrotechniek.bitbucket.io/pdf/](https://hrelektrotechniek.bitbucket.io/pdf/). **Doe dat nu meteen!**
 
 ## Weekplanning
 
