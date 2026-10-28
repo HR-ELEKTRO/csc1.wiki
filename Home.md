@@ -5,10 +5,10 @@
 In deze repository zijn de cursushandleiding, de opdrachten en de PowerPoint presentaties opgenomen die bij de cursus CSC1 (Configurable System On Chip) van de minor Embedded Systems van de Hogeschool Rotterdam gebruikt worden.
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-De lessen van deze cursus worden online gegeven in MS Teams<!--[MS Teams](https://teams.microsoft.com/l/team/19%3ATBEEWlM59mL_0-4FWjjafyNRR5iv5noo9Qxn7PLBb9s1%40thread.tacv2/conversations?groupId=ffa516b2-9c6b-4b03-994a-3e73f0fdda7d&tenantId=ca6fbace-7cba-4d53-8681-a06284f7ff46)-->.
+De lessen van deze cursus worden online gegeven in [MS Teams](https://teams.cloud.microsoft/l/team/19%3ATByb610M0pEQ3GEHzVDx8-rws7Zbc3goQdr-pRF8saM1%40thread.tacv2/conversations?groupId=4ebbf885-f22b-4c90-93a8-ab2c94eb5570&tenantId=ca6fbace-7cba-4d53-8681-a06284f7ff46).
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-Je voortgang wordt bijgehouden in Brightspace<!--[BrightSpace](https://brightspace.hr.nl/d2l/home/196152)-->.
+Je voortgang wordt bijgehouden in [Brightspace](https://brightspace.hr.nl/d2l/home/307804).
 
 De informatie in dit repository is zoals alle mensenwerk niet foutloos, verbeteringen en suggesties zijn altijd welkom! Maak als je ons feedback wilt geven een [issue](https://github.com/HR-ELEKTRO/csc1/issues) aan.
 
@@ -29,8 +29,8 @@ In de pdf-bestanden die je op deze wiki vindt, wordt veel gebruik gemaakt van li
 | 2       | [Week2.pptx](Presentaties/Presentatie_CSC1_week_2.pptx) | [Week2.pdf](Presentaties/Presentatie_CSC1_week_2.pdf) | [Opdrachten Week 2.pdf](Opdrachten/Opdrachten_Week_2.pdf)                                                                                                                                                                               |                                                           |
 | 3       | [Week3.pptx](Presentaties/Presentatie_CSC1_week_3.pptx) | [Week3.pdf](Presentaties/Presentatie_CSC1_week_3.pdf) | [Opdrachten Week 3.pdf](Opdrachten/Opdrachten_Week_3.pdf)                                                                                                                                                                               |                                                           |
 | 4       | [Week4.pptx](Presentaties/Presentatie_CSC1_week_4.pptx) | [Week4.pdf](Presentaties/Presentatie_CSC1_week_4.pdf) | [Opdrachten Week 4.pdf](Opdrachten/Opdrachten_Week_4.pdf)                                                                                                                                                                               |                                                           |
-| 5       | [Week5.pptx](Presentaties/Presentatie_CSC1_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC1_week_5.pdf) | <!-- TODO aanpassen voor nieuw cursusjaar--><!--[-->Opdrachten Week 5 in Brightspace<!--](https://brightspace.hr.nl/d2l/le/lessons/196152/units/955988)-->                                                                                            |                                                           |
-| 6 t/m 8 |                                                         |                                                       | Eindopdracht (<!--ook -->te vinden in <!-- TODO aanpassen voor nieuw cursusjaar-->Brightspace<!--[BrightSpace](https://brightspace.hr.nl/d2l/home/196152)): [Eindopdracht.pdf](Opdrachten/Eindopdracht.pdf) met [Nakijkmodel.pdf](Opdrachten/Nakijkmodel.pdf)--> | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
+| 5       | [Week5.pptx](Presentaties/Presentatie_CSC1_week_5.pptx) | [Week5.pdf](Presentaties/Presentatie_CSC1_week_5.pdf) | <!-- TODO aanpassen voor nieuw cursusjaar-->[Opdrachten Week 5 in Brightspace](https://brightspace.hr.nl/d2l/le/lessons/307804/units/1296366)                                                                                            |                                                           |
+| 6 t/m 8 |                                                         |                                                       | Eindopdracht (ook te vinden in <!-- TODO aanpassen voor nieuw cursusjaar-->[BrightSpace](https://brightspace.hr.nl/d2l/home/307804)): [Eindopdracht.pdf](Opdrachten/Eindopdracht.pdf) met [Nakijkmodel.pdf](Opdrachten/Nakijkmodel.pdf) | In week 6 t/m 8 wordt geen nieuwe theorie meer behandeld. |
 
 ## Benodigde software
 
@@ -42,7 +42,7 @@ We maken bij CSC1 gebruik van verschillende softwaretools. Je hebt twee mogelijk
 ### Zelf installeren
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-De onderstaande installatiebestanden kun je vinden in het CSC1 Team in het mapje "Lesmateriaal", ook bereikbaar via Sharepoint<!--[Sharepoint](https://hrnl.sharepoint.com/sites/EAS-EAS-ELE_CSC10_2025-2026/Lesmateriaal/Forms/AllItems.aspx)-->.
+De onderstaande installatiebestanden kun je vinden in het CSC1 Team in het mapje "General", ook bereikbaar via [Sharepoint](https://hrnl.sharepoint.com/sites/EAS-ELE_CSC10_2026-2027/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FEAS%2DELE%5FCSC10%5F2026%2D2027%2FShared%20Documents%2FGeneral)-->.
 
 - [Quartus Prime Lite Edition versie 18.1](https://fpgasoftware.intel.com/18.1/?edition=lite&platform=windows). Let op! Dit is niet de laatste versie, maar we gebruiken deze versie omdat deze versie Nios II EDS ondersteund zonder dat Windows Subsystem for Linux nodig is en zonder dat Eclipse handmatig apart geïnstalleerd moet worden.
 - ModelSim-Intel FPGA Edition, wordt automatisch geïnstalleerd als je Quartus Prime Lite Edition installeert.
