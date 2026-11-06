@@ -36,13 +36,13 @@ In de pdf-bestanden die je op deze wiki vindt, wordt veel gebruik gemaakt van li
 
 We maken bij CSC1 gebruik van verschillende softwaretools. Je hebt twee mogelijkheden:
 
-- Je installeert de software op je eigen computer. Dit is de meest flexibele optie, maar vergt wel wat meer werk. Als het klopt, heb je Quartus en Modelsim 18.1 al geïnstalleerd voor HWP01. 
+- Je installeert de software op je eigen computer. Dit is de meest flexibele optie, maar vergt wel wat meer werk. Als het klopt, heb je Quartus en Modelsim 18.1 al geïnstalleerd voor HWP1. 
 - Je maakt gebruik van een WSL (Windows Subsystem for Linux). Dit bevat Quartus, Modelsim en alle overige applicaties benodigd voor CSC1. Het gebruiken van USB-apparaten vergt een extra stapje om deze door te koppelen aan WSL.
 
 ### Zelf installeren
 
 <!-- TODO aanpassen voor nieuw cursusjaar-->
-De onderstaande installatiebestanden kun je vinden in het CSC1 Team in het mapje "General", ook bereikbaar via [Sharepoint](https://hrnl.sharepoint.com/sites/EAS-ELE_CSC10_2026-2027/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FEAS%2DELE%5FCSC10%5F2026%2D2027%2FShared%20Documents%2FGeneral)-->.
+De onderstaande installatiebestanden kun je vinden in het CSC1 Team in het mapje "General", ook bereikbaar via [Sharepoint](https://hrnl.sharepoint.com/sites/EAS-ELE_CSC10_2026-2027/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FEAS%2DELE%5FCSC10%5F2026%2D2027%2FShared%20Documents%2FGeneral).
 
 - [Quartus Prime Lite Edition versie 18.1](https://fpgasoftware.intel.com/18.1/?edition=lite&platform=windows). Let op! Dit is niet de laatste versie, maar we gebruiken deze versie omdat deze versie Nios II EDS ondersteund zonder dat Windows Subsystem for Linux nodig is en zonder dat Eclipse handmatig apart geïnstalleerd moet worden.
 - ModelSim-Intel FPGA Edition, wordt automatisch geïnstalleerd als je Quartus Prime Lite Edition installeert.
